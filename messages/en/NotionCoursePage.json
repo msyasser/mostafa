@@ -127,6 +127,9 @@
         "subtitle": "Open any section to see its lessons and how long each one is.",
         "lessons": "lessons",
         "practicalTag": "Hands-on",
+        "freeTag": "Watch free",
+        "watchFree": "Watch this lesson free",
+        "closeVideo": "Close video",
         "min": "min",
         "hour": "h"
     },

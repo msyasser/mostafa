@@ -10,5 +10,5 @@ export const course = {
     // The "try before you decide" section. Hidden until launch, when open sample lessons are ready;
     // then set this to true and point freePlaylistUrl at them.
     showFreePreview: false,
-    freePlaylistUrl: "https://www.youtube.com/playlist?list=PL_Ygc7HIAnRczriiuR2wSURpo_wOnk0jf",
+    freePlaylistUrl: "https://www.youtube.com/playlist?list=PLCNGy_3iz_mM",
 };

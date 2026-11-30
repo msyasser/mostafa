@@ -7,6 +7,8 @@ import { sections } from "../_data/curriculum";
 import EnrollForm from "./EnrollForm";
 import AppShowcase from "./AppShowcase";
 import StickyEnrollBar from "./StickyEnrollBar";
+import FreeLessonButton from "./FreeLessonButton";
+import { freeLessons } from "../_data/free-lessons";
 
 const eyebrow = "font-mono text-[11px] uppercase tracking-[0.2em] text-main rtl:text-sm rtl:tracking-normal rtl:[font-family:inherit]";
 const tile = "rounded-[22px] border border-main/20 bg-white/[0.045] p-5 backdrop-blur-sm";
@@ -317,6 +319,16 @@ function Curriculum() {
                                 {section.lessons.map((lesson) => (
                                     <li key={lesson.en + lesson.seconds} className="flex items-center gap-3 border-b border-white/5 py-2.5 text-[15px] last:border-b-0">
                                         <span className="flex-1 text-neutral-200">{lesson[lang]}</span>
+                                        {freeLessons[lesson.en] && (
+                                            <FreeLessonButton
+                                                videoId={freeLessons[lesson.en].id}
+                                                publishAt={freeLessons[lesson.en].publishAt}
+                                                title={lesson[lang]}
+                                                watchLabel={t("watchFree")}
+                                                freeLabel={t("freeTag")}
+                                                closeLabel={t("closeVideo")}
+                                            />
+                                        )}
                                         {lesson.practical && (
                                             <span className="shrink-0 rounded-md bg-main/15 px-2 py-0.5 text-xs font-semibold text-main">{t("practicalTag")}</span>
                                         )}
