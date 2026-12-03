@@ -308,6 +308,10 @@
                 "a": "All lessons are taught in Arabic."
             },
             {
+                "q": "Is Notion shown in Arabic or English in the videos?",
+                "a": "Notion's interface in the videos is in English, while the teaching is in Arabic. If your Notion is set to Arabic, you'll find the same buttons and menus in the same places, so you can follow every step."
+            },
+            {
                 "q": "Do I need a paid Notion plan?",
                 "a": "The free plan is enough for most of the course, and one lesson explains plans and pricing. Notion's AI features are paid, so you only need them if you want to follow that section hands-on."
             },
