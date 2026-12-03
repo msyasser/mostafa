@@ -39,8 +39,8 @@ export default function LegalDocument({ namespace }) {
                             <bdi dir="ltr">{CONTACT.email}</bdi>
                         </a>
                         {" · "}
-                        <a href={`tel:${CONTACT.phone}`} className="font-bold text-main transition-colors hover:text-white">
-                            <bdi dir="ltr">{CONTACT.phoneDisplay}</bdi>
+                        <a href={CONTACT.whatsapp} target="_blank" rel="noopener noreferrer" className="font-bold text-main transition-colors hover:text-white">
+                            <bdi dir="ltr">WhatsApp {CONTACT.whatsappDisplay}</bdi>
                         </a>
                     </p>
                 </section>

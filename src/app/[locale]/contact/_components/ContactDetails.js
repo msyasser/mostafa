@@ -1,5 +1,5 @@
 import { useLocale, useTranslations } from "next-intl";
-import { MdEmail, MdPhone, MdLocationOn } from "react-icons/md";
+import { MdEmail, MdLocationOn } from "react-icons/md";
 import { FaWhatsapp } from "react-icons/fa";
 import { CONTACT } from "@/src/lib/contactInfo";
 
@@ -10,7 +10,6 @@ export default function ContactDetails() {
     const items = [
         { key: "email", icon: MdEmail, value: CONTACT.email, href: `mailto:${CONTACT.email}` },
         { key: "whatsapp", icon: FaWhatsapp, value: CONTACT.whatsappDisplay, href: CONTACT.whatsapp, external: true },
-        { key: "phone", icon: MdPhone, value: CONTACT.phoneDisplay, href: `tel:${CONTACT.phone}` },
         { key: "location", icon: MdLocationOn, value: CONTACT.location[locale === "ar" ? "ar" : "en"] },
     ];
 
@@ -18,7 +17,7 @@ export default function ContactDetails() {
         <section className="bg-neutral-950 px-6 pb-16">
             <div className="mx-auto max-w-5xl">
                 <h2 className="mb-8 text-center text-3xl font-bold text-white">{t("title")}</h2>
-                <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+                <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
                     {items.map((item) => {
                         const body = (
                             <>

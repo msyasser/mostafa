@@ -347,7 +347,9 @@
                 "q": "Notion changes often. Will the course keep up?",
                 "a": "The course has a section dedicated to Notion updates, and some lessons were recorded again after the Notion interface changed."
             }
-        ]
+        ],
+        "askTitle": "Still have a question about the course? Message me on WhatsApp.",
+        "askCta": "Ask me on WhatsApp"
     },
     "final": {
         "title": "Start at lesson one. Finish with your own system.",

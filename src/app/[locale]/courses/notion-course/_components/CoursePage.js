@@ -1,6 +1,8 @@
 import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
 import { BsArrowRight } from "react-icons/bs";
+import { FaWhatsapp } from "react-icons/fa";
+import { CONTACT } from "@/src/lib/contactInfo";
 import { CREDLY_BADGE_URL } from "@/src/app/[locale]/_data/credentials";
 import { course } from "../_data/course";
 import { sections } from "../_data/curriculum";
@@ -498,6 +500,19 @@ function Faq() {
                             <p className="pb-[18px] text-[15px] leading-relaxed text-neutral-400">{item.a}</p>
                         </details>
                     ))}
+                </div>
+                <div className="mt-6 flex flex-col items-center gap-3 rounded-[18px] border border-main/20 bg-white/[0.045] px-5 py-6 text-center sm:flex-row sm:justify-between sm:text-start">
+                    <p className="text-[17px] text-white">{t("askTitle")}</p>
+                    <a
+                        href={CONTACT.whatsapp}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        data-track="course_whatsapp"
+                        className="inline-flex shrink-0 items-center gap-2 rounded-full bg-main px-5 py-2.5 text-[15px] font-semibold text-neutral-900 transition-colors hover:bg-white"
+                    >
+                        <FaWhatsapp className="size-5" aria-hidden="true" />
+                        {t("askCta")}
+                    </a>
                 </div>
             </div>
         </section>
