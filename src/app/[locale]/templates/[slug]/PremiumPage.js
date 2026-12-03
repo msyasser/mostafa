@@ -6,6 +6,8 @@ import dynamic from "next/dynamic";
 import BlurText from "../../_components/BlurText";
 import FloatingNav from "./premium-ones/FloatingNav";
 import PremiumOfferPopup from "../../_components/PremiumOfferPopup";
+import CourseUpsellCard from "../../_components/CourseUpsellCard";
+import { useLocale } from "next-intl";
 
 // Lazy load heavy sections for better performance
 const Home = dynamic(() => import("./premium-ones/HomeSec"), {
@@ -31,6 +33,7 @@ const FAQ = dynamic(() => import("./premium-ones/FAQSec"), {
 });
 
 export default function PremiumPage({ template }) {
+  const locale = useLocale();
   const [showPopup, setShowPopup] = useState(false);
 
   // Show popup after 3 seconds for premium templates
@@ -78,6 +81,7 @@ export default function PremiumPage({ template }) {
             <FAQ template={template} />
           </div>
         </div>
+        <CourseUpsellCard locale={locale} place={`template_${template.slug}`} />
       </BlurText>
 
       {/* Premium Offer Popup */}

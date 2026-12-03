@@ -7,6 +7,7 @@ import PremiumPage from "./PremiumPage";
 import CheckoutButton from "../../_components/CheckoutButton";
 import TemplateCard from "../../_components/TemplateCard";
 import SEOOptimizer from "../../_components/SEOOptimizer";
+import CourseUpsellCard from "../../_components/CourseUpsellCard";
 import Link from "next/link";
 import templatesData from "@/src/app/[locale]/_data/templatesData";
 import enMessages from "@/messages/en/TemplateSlug.json";
@@ -148,6 +149,8 @@ export default function TemplateDetailsClient({ template }) {
             </div>
           </div>
         </AnimatedInView>
+
+        <CourseUpsellCard locale={locale} place={`template_${template.slug}`} />
 
         {/* 🔽 Recommendations Section */}
         {recommendations.length > 0 && (
