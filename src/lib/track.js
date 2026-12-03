@@ -18,10 +18,18 @@ export function track(name, params = {}, options = {}) {
     } catch {
         // analytics must never break the page
     }
+    const metaEvent = META_EVENTS[name];
+    if (metaEvent) sendMeta(metaEvent, options, 0);
+}
+
+// The Pixel loads lazily (after the page is idle), so an event fired on page load (Purchase on the thanks
+// page) can come before window.fbq exists. Wait for it, up to ~10 s, instead of dropping the event.
+function sendMeta(metaEvent, options, tries) {
     try {
-        const metaEvent = META_EVENTS[name];
-        if (metaEvent && typeof window.fbq === "function") {
+        if (typeof window.fbq === "function") {
             window.fbq("track", metaEvent, { content_name: "notion-course", ...(options.value > 0 ? { value: options.value, currency: options.currency || "EGP" } : {}) }, options.eventId ? { eventID: options.eventId } : undefined);
+        } else if (tries < 33) {
+            setTimeout(() => sendMeta(metaEvent, options, tries + 1), 300);
         }
     } catch {
         // same rule for the Meta Pixel
