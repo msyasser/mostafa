@@ -3,5 +3,7 @@ export const CONTACT = {
     email: "contact@mostafayasser.com",
     phone: "+201068084768",
     phoneDisplay: "+20 106 808 4768",
+    whatsapp: "https://wa.me/@engmostafayasser",
+    whatsappDisplay: "@engmostafayasser",
     location: { en: "Cairo, Egypt", ar: "القاهرة، مصر" },
 };
