@@ -13,6 +13,7 @@ export async function generateMetadata({ params }) {
     description: isArabic
       ? "اقرأ الشروط والأحكام الخاصة باستخدام موقع مصطفى ياسر، بما في ذلك حقوق الاستخدام والمسؤوليات وحدود المسؤولية."
       : "Read the Terms and Conditions for using the Mostafa Yasser website, including usage rights, responsibilities, and limitations of liability.",
+    alternates: { canonical: `https://www.mostafayasser.com/${locale}/terms-of-service` },
     openGraph: {
       title: isArabic
         ? "الشروط والأحكام"

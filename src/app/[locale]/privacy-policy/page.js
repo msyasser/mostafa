@@ -17,6 +17,7 @@ export async function generateMetadata({ params }) {
   return {
     title,
     description,
+    alternates: { canonical: `https://www.mostafayasser.com/${locale}/privacy-policy` },
     openGraph: {
       title,
       description: isArabic

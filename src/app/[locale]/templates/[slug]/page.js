@@ -21,7 +21,8 @@ export async function generateMetadata({ params }) {
     : `${t(`${template.name}.name`)}`;
 
   const description = locale === "ar"
-    ? t(`${template.name}.description`) ??
+    ? messages[template.name].description ||
+    messages[template.name].homeSec?.description ||
     "اكتشف قالب نوشن مصمم بعناية لتحسين إنتاجيتك وتنظيم حياتك الرقمية."
     : "Discover a Notion template carefully designed to improve your productivity and organize your digital life.";
 

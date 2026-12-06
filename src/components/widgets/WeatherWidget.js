@@ -144,10 +144,10 @@ export default function WeatherWidget({ theme = "dark", defaultCity = "", isPrev
                                     <motion.div initial={{ scale: 0.8, opacity: 0 }} animate={{ scale: 1, opacity: 1 }}>
                                         {getWeatherIcon(weather?.code)}
                                     </motion.div>
-                                    <h1 className="text-7xl font-bold tracking-tighter mt-4 relative inline-block">
+                                    <div className="text-7xl font-bold tracking-tighter mt-4 relative inline-block">
                                         {weather?.temp || 0}°
                                         <span className="absolute -top-2 -right-4 text-2xl font-medium opacity-20">C</span>
-                                    </h1>
+                                    </div>
                                 </div>
 
                                 <div className="grid grid-cols-3 gap-6 w-full pt-8 border-t border-white/5">
