@@ -1,3 +1,5 @@
+import { use } from "react";
+import { setRequestLocale } from "next-intl/server";
 import { useTranslations } from "next-intl";
 import ToolsGallery from "./_components/ToolsGallery";
 
@@ -41,7 +43,9 @@ export async function generateMetadata({ params }) {
     };
 }
 
-export default function ToolsPage() {
+export default function ToolsPage({ params }) {
+  const { locale: requestLocale } = use(params);
+  setRequestLocale(requestLocale);
     const t = useTranslations("ToolsPage");
 
     return (

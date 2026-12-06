@@ -1,3 +1,5 @@
+import { use } from "react";
+import { setRequestLocale } from "next-intl/server";
 import { useLocale, useTranslations } from "next-intl";
 import Image from "next/image";
 import Link from "next/link";
@@ -73,7 +75,9 @@ export async function generateMetadata({ params }) {
   };
 }
 
-function Blogs() {
+function Blogs({ params }) {
+  const { locale: requestLocale } = use(params);
+  setRequestLocale(requestLocale);
   const t = useTranslations("BlogsPage");
   const tt = useTranslations("BlogSlug");
   const locale = useLocale();

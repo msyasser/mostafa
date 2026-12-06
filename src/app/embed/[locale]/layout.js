@@ -3,7 +3,8 @@ import { notFound } from "next/navigation";
 import { hasLocale } from "next-intl";
 import { routing } from "@/src/i18n/routing";
 import { NextIntlClientProvider } from "next-intl";
-import { getMessages } from "next-intl/server";
+import { getMessages, setRequestLocale } from "next-intl/server";
+import { Suspense } from "react";
 import "@/src/app/[locale]/_styles/globals.css";
 
 const oswald = Oswald({
@@ -21,6 +22,19 @@ const tajawal = Tajawal({
     preload: true,
     fallback: ["system-ui", "arial"],
 });
+
+// Only what the widgets read; the full site messages made each widget ~380 KB.
+const WIDGET_MESSAGES = [
+  "AssetTracker",
+  "EventCountdown",
+  "HabitTracker",
+  "HomePage",
+  "QuranPlanner",
+  "RamadanPrayers",
+  "StudyPlanner",
+  "ToolsPage",
+  "WeatherWidget",
+];
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -42,7 +56,11 @@ export const viewport = {
 
 export default async function EmbedLayout({ children, params }) {
     const { locale } = await params;
-    const messages = await getMessages({ locale });
+    setRequestLocale(locale);
+    const allMessages = await getMessages({ locale });
+    const messages = Object.fromEntries(
+        WIDGET_MESSAGES.map((name) => [name, allMessages[name]])
+    );
     const dir = locale === "ar" ? "rtl" : "ltr";
 
     // Validate that the incoming `locale` parameter is valid
@@ -60,7 +78,7 @@ export default async function EmbedLayout({ children, params }) {
             <body className="bg-transparent min-h-screen flex flex-col overflow-y-auto">
                 <NextIntlClientProvider locale={locale} messages={messages}>
                     <main className="flex-1 flex flex-col w-full">
-                        {children}
+                        <Suspense fallback={null}>{children}</Suspense>
                     </main>
                 </NextIntlClientProvider>
             </body>

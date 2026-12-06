@@ -1,3 +1,5 @@
+import { use } from "react";
+import { setRequestLocale } from "next-intl/server";
 import CaseStudiesList from "./_components/CaseStudiesList";
 import CaseStudiesHero from "./_components/CaseStudiesHero";
 
@@ -41,7 +43,9 @@ export async function generateMetadata({ params }) {
     };
 }
 
-export default function CaseStudiesPage() {
+export default function CaseStudiesPage({ params }) {
+  const { locale: requestLocale } = use(params);
+  setRequestLocale(requestLocale);
     return (
         <div className="min-h-screen bg-neutral-950 text-white selection:bg-main selection:text-neutral-900">
             <div className="mx-auto max-w-[1200px] px-6">

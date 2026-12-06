@@ -1,3 +1,5 @@
+import { use } from "react";
+import { setRequestLocale } from "next-intl/server";
 import ServicesPageV2 from "./_v2/ServicesPageV2";
 
 export async function generateMetadata({ params }) {
@@ -42,6 +44,8 @@ export async function generateMetadata({ params }) {
     };
 }
 
-export default function ServicesPage() {
+export default function ServicesPage({ params }) {
+  const { locale: requestLocale } = use(params);
+  setRequestLocale(requestLocale);
     return <ServicesPageV2 />;
 }

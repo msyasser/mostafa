@@ -1,3 +1,5 @@
+import { use } from "react";
+import { setRequestLocale } from "next-intl/server";
 import LegalDocument from "../_components/LegalDocument";
 
 export async function generateMetadata({ params }) {
@@ -19,6 +21,8 @@ export async function generateMetadata({ params }) {
   };
 }
 
-export default function DeliveryPolicy() {
+export default function DeliveryPolicy({ params }) {
+  const { locale: requestLocale } = use(params);
+  setRequestLocale(requestLocale);
   return <LegalDocument namespace="DeliveryPage" />;
 }

@@ -1,3 +1,5 @@
+import { use } from "react";
+import { setRequestLocale } from "next-intl/server";
 import ContactHero from "./_components/ContactHero";
 
 import ContactForm from "./_components/ContactForm";
@@ -44,7 +46,9 @@ export async function generateMetadata({ params }) {
   };
 }
 
-export default function ContactPage() {
+export default function ContactPage({ params }) {
+  const { locale: requestLocale } = use(params);
+  setRequestLocale(requestLocale);
   return (
     <BlurText>
       <div className="bg-neutral-950 min-h-screen text-white selection:bg-main selection:text-neutral-900">

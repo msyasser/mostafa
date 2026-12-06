@@ -1,7 +1,8 @@
+import { use } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
-import { getTranslations } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import { BsArrowDown } from "react-icons/bs";
 import BlurText from "@/src/app/[locale]/_components/BlurText";
 import ConsultationCalendar from "./_components/ConsultationCalendar";
@@ -46,7 +47,9 @@ const buttonBase =
 const primaryButton = `${buttonBase} bg-main text-neutral-950 shadow-[6px_6px_0_#644334] hover:shadow-[4px_4px_0_#644334]`;
 const darkButton = `${buttonBase} bg-neutral-950 text-[#F4D9B6] shadow-[6px_6px_0_#644334] hover:shadow-[4px_4px_0_#644334]`;
 
-export default function ConsultationPage() {
+export default function ConsultationPage({ params }) {
+  const { locale: requestLocale } = use(params);
+  setRequestLocale(requestLocale);
   const t = useTranslations("ConsultationPage");
 
   const details = [

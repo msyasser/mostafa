@@ -4,6 +4,7 @@ import { hasLocale } from "next-intl";
 import { routing } from "@/src/i18n/routing";
 import { NextIntlClientProvider } from "next-intl";
 import { getMessages, setRequestLocale } from "next-intl/server";
+import { siteMessages } from "@/src/i18n/client-messages";
 
 import Navigation from "@/src/app/[locale]/_components/Navigation";
 import Footer from "@/src/app/[locale]/_components/Footer";
@@ -99,7 +100,7 @@ export async function generateMetadata({ params }) {
 export default async function LocaleLayout({ children, params }) {
   const { locale } = await params;
   setRequestLocale(locale);
-  const messages = await getMessages();
+  const messages = siteMessages(await getMessages());
   const dir = locale === "ar" ? "rtl" : "ltr";
   const isArabic = locale === "ar";
 

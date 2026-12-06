@@ -1,3 +1,5 @@
+import { use } from "react";
+import { setRequestLocale } from "next-intl/server";
 import { useTranslations, useLocale } from "next-intl";
 import dynamic from "next/dynamic";
 import AnimatedText from "@/src/app/[locale]/_components/AnimatedText";
@@ -84,7 +86,9 @@ export async function generateMetadata({ params }) {
   };
 }
 
-export default function HomePage() {
+export default function HomePage({ params }) {
+  const { locale: requestLocale } = use(params);
+  setRequestLocale(requestLocale);
   const t = useTranslations("HomePage");
   const tt = useTranslations("TemplateSlug");
   const locale = useLocale();

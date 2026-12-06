@@ -1,5 +1,4 @@
-import { getTranslations } from "next-intl/server";
-import { headers } from "next/headers";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import BlurText from "@/src/app/[locale]/_components/BlurText";
 import AnimatedWrapper from "@/src/app/[locale]/_components/AnimatedWrapper";
 import NotionCourseCard from "@/src/app/[locale]/_components/NotionCourseCard";
@@ -64,10 +63,8 @@ export async function generateMetadata({ params }) {
 export default async function CoursesPage({ params }) {
   const resolvedParams = await params;
   const locale = resolvedParams.locale;
+  setRequestLocale(locale);
   const t = await getTranslations({ locale, namespace: "CoursesPage" });
-  const headersList = await headers();
-  const host = headersList.get("host") || "";
-  const isCoursesSubdomain = host.startsWith("courses.");
 
   return (
     <>
@@ -75,7 +72,7 @@ export default async function CoursesPage({ params }) {
         type="website"
         title={t("title")}
         description={t("subtitle")}
-        url={isCoursesSubdomain ? `https://courses.mostafayasser.com/${locale}` : `https://www.mostafayasser.com/${locale}/courses`}
+        url={`https://www.mostafayasser.com/${locale}/courses`}
         image={`https://www.mostafayasser.com/metaData/${locale === "ar" ? "ar" : "en"}/courses.webp`}
         locale={locale}
       />
@@ -93,7 +90,7 @@ export default async function CoursesPage({ params }) {
             <AnimatedWrapper delay={0.1}>
               <div className="max-w-7xl mx-auto">
                 <NotionCourseCard
-                  href={isCoursesSubdomain ? `/${locale}/notion-course` : `/${locale}/courses/notion-course`}
+                  href={`/${locale}/courses/notion-course`}
                   place="courses_list"
                 />
               </div>

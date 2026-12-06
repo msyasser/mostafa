@@ -1,7 +1,9 @@
 import TemplateDetailsClient from "./TemplateDetailsClient";
 import templatesData from "@/src/app/[locale]/_data/templatesData";
 import { notFound } from "next/navigation";
-import { createTranslator } from "next-intl";
+import { createTranslator, NextIntlClientProvider } from "next-intl";
+import { getMessages, setRequestLocale } from "next-intl/server";
+import { templatePageMessages } from "@/src/i18n/client-messages";
 import arMessages from "@/messages/ar/TemplateSlug.json";
 import enMessages from "@/messages/en/TemplateSlug.json";
 import PremiumPage from "./PremiumPage";
@@ -114,24 +116,27 @@ export async function generateStaticParams() {
 }
 
 export default async function TemplateDetails({ params }) {
-  const { slug } = await params;
+  const { locale, slug } = await params;
+  setRequestLocale(locale);
   const template = templatesData.find((b) => b.slug === slug);
 
   if (!template) {
     return notFound();
   }
 
-  if (
+  const messages = templatePageMessages(await getMessages(), template.name);
+  const isPremiumPage =
     template.slug === "study-hub" ||
     template.slug === "second-brain" ||
     template.slug === "second-brain-muslim-edition" ||
     template.slug === "finance-hub" ||
     template.slug === "quranhub" ||
     template.slug === "ibadat-hub" ||
-    template.slug === "ramadan-competition"
-  ) {
-    return <PremiumPage template={template} />;
-  }
+    template.slug === "ramadan-competition";
 
-  return <TemplateDetailsClient template={template} />;
+  return (
+    <NextIntlClientProvider locale={locale} messages={messages}>
+      {isPremiumPage ? <PremiumPage template={template} /> : <TemplateDetailsClient template={template} />}
+    </NextIntlClientProvider>
+  );
 }

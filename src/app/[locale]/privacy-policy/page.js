@@ -1,3 +1,5 @@
+import { use } from "react";
+import { setRequestLocale } from "next-intl/server";
 import { useTranslations } from "next-intl";
 
 export async function generateMetadata({ params }) {
@@ -31,7 +33,9 @@ export async function generateMetadata({ params }) {
   };
 }
 
-function PrivacyPolicy() {
+function PrivacyPolicy({ params }) {
+  const { locale: requestLocale } = use(params);
+  setRequestLocale(requestLocale);
   const t = useTranslations("PrivacyPage");
 
   return (

@@ -1,7 +1,9 @@
 import BlogDetailsClient from "./BlogDetailsClient";
 import blogsData from "@/src/app/[locale]/_data/blogsData";
 import { notFound } from "next/navigation";
-import { createTranslator } from "next-intl";
+import { createTranslator, NextIntlClientProvider } from "next-intl";
+import { getMessages, setRequestLocale } from "next-intl/server";
+import { blogPostMessages } from "@/src/i18n/client-messages";
 import arMessages from "@/messages/ar/BlogSlug.json";
 import enMessages from "@/messages/en/BlogSlug.json";
 import SEOOptimizer from "../../_components/SEOOptimizer";
@@ -89,6 +91,9 @@ export default async function BlogDetails({ params }) {
 
   if (!blog) return notFound();
 
+  setRequestLocale(locale);
+  const messages = blogPostMessages(await getMessages(), blog.title);
+
   return (
     <>
       <SEOOptimizer
@@ -103,7 +108,9 @@ export default async function BlogDetails({ params }) {
           updatedAt: blog.updatedAt
         }}
       />
-      <BlogDetailsClient blog={blog} />
+      <NextIntlClientProvider locale={locale} messages={messages}>
+        <BlogDetailsClient blog={blog} />
+      </NextIntlClientProvider>
     </>
   );
 }
