@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
-import { usePathname } from "next/navigation";
+import { useSelectedLayoutSegment } from "next/navigation";
 
 import {
   BsFacebook,
@@ -50,7 +50,7 @@ function SocialIcons({ className = "" }) {
 function Footer() {
   const t = useTranslations("Footer");
   const locale = useLocale();
-  const pathname = usePathname();
+  const section = useSelectedLayoutSegment();
   const isArabic = locale === "ar";
   const ArrowIcon = isArabic ? BsArrowLeft : BsArrowRight;
 
@@ -79,7 +79,9 @@ function Footer() {
         : `https://${section}.mostafayasser.com/${locale}`;
 
   // The big "start here" block belongs to the home page only; every other page gets the slim footer.
-  const isHome = !isSubdomain && (pathname === `/${locale}` || pathname === `/${locale}/`);
+  // Read from the route, not the URL: on the subdomains /ar shows the courses or templates page,
+  // so the URL looks like the home page and the first browser render would not match the server's.
+  const isHome = section === null;
 
   const pages = [
     { label: t("links.about"), href: mainUrl("/about") },
