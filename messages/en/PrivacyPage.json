@@ -1,6 +1,6 @@
 {
   "title": "Privacy Policy",
-  "effectiveDate": "Effective Date: November 27, 2026",
+  "effectiveDate": "Effective Date: December 8, 2026",
   "section1": {
     "title": "1. Introduction",
     "content": "Welcome to Mostafa Yasser's platform. We are committed to protecting your personal data and your privacy. This Privacy Policy explains how we collect, use, and safeguard your information when you visit our website, buy our Notion templates or course, use the MY Hub app, or work with us on consulting services."
@@ -46,12 +46,13 @@
       "To track your progress, grade your quizzes, review your graduation project and issue your certificate.",
       "To provide specialized support and system maintenance.",
       "To send you receipts, sign-in codes and service messages, and, if you agreed, updates about new tools, templates, and Notion tips (you can opt out at any time).",
-      "To process payments securely through our third-party payment provider."
+      "To process payments securely through our third-party payment provider.",
+      "To show our ads to the right people on Facebook and Instagram: if you agreed to receive our marketing emails, we may upload your email address to Meta in hashed (one-way encrypted) form, so that our ads can reach you or people with similar interests. If you bought from us, we may use it the same way so that you do not see ads for something you already own. You can ask us to stop at any time, by unsubscribing from our emails or by writing to us at the address below."
     ]
   },
   "section4": {
     "title": "4. Data Sharing & Third Parties",
-    "content": "We do not sell your personal data. We only share information with trusted third-party services that are essential to our operations: Paymob for payment processing; Cloudflare, which runs our platform servers and stores our course videos; Brevo for sending emails; Google, if you choose to sign in with your Google account; Vercel, which hosts our website; Google Analytics and Meta (Facebook and Instagram) for measuring visits and ads, as described in section 2; and Notion, which we use to manage student records, project reviews and the systems we build for you. These providers handle your data only to provide their service to us. We may also disclose information when the law requires it."
+    "content": "We do not sell your personal data. We only share information with trusted third-party services that are essential to our operations: Paymob for payment processing; Cloudflare, which runs our platform servers and stores our course videos; Brevo for sending emails; Google, if you choose to sign in with your Google account; Vercel, which hosts our website; Google Analytics and Meta (Facebook and Instagram) for measuring visits and ads and for showing our ads, as described in sections 2 and 3; and Notion, which we use to manage student records, project reviews and the systems we build for you. These providers handle your data only to provide their service to us. We may also disclose information when the law requires it."
   },
   "section5": {
     "title": "5. Security & Retention",
@@ -59,7 +60,7 @@
   },
   "section6": {
     "title": "6. Your Privacy Rights",
-    "content": "Depending on your location, you have the right to access, correct, or delete your personal data, and to withdraw your consent to marketing emails at any time. To exercise these rights, email us at the address below from the email you use for your account. We reply within 2 business days."
+    "content": "Depending on your location, you have the right to access, correct, or delete your personal data, and to withdraw your consent to marketing emails, and to the use of your email address for our ads, at any time. To exercise these rights, email us at the address below from the email you use for your account. We reply within 2 business days."
   },
   "section7": {
     "title": "7. Changes to This Policy",
