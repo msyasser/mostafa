@@ -1,3 +1,5 @@
+import { use } from "react";
+import { setRequestLocale } from "next-intl/server";
 import LegalDocument from "../_components/LegalDocument";
 
 // Google Play asks for a public page that explains how to delete a MY Hub account.
@@ -20,6 +22,8 @@ export async function generateMetadata({ params }) {
   };
 }
 
-export default function DeleteAccount() {
+export default function DeleteAccount({ params }) {
+  const { locale: requestLocale } = use(params);
+  setRequestLocale(requestLocale);
   return <LegalDocument namespace="DeleteAccountPage" />;
 }
