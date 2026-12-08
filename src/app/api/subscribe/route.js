@@ -5,7 +5,7 @@ import { isValidEmail, normalizeEmail } from '@/src/lib/validation';
 const NOTION_TOKEN = process.env.NOTION_TOKEN;
 const NOTION_DB_ID = process.env.NOTION_USERS_DB_ID || process.env.NOTION_DB_ID;
 
-const ALLOWED_LANGUAGES = ['en', 'ar'];
+const ALLOWED_LANGUAGES = ['English', 'Arabic']; // what the forms send
 const MAX_NAME_LENGTH = 100;
 
 function notionHeaders() {

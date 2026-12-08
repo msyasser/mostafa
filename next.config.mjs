@@ -157,7 +157,7 @@ const nextConfig = {
     ];
   },
 
-  // The course API is reached THROUGH this site (server to server) for the two public checkout calls, so visitors
+  // The course API is reached THROUGH this site (server to server) for the public checkout calls and unsubscribe, so visitors
   // whose network cannot reach api.mostafayasser.com directly (seen on some home Wi-Fi) can still pay.
   async rewrites() {
     return {
@@ -165,6 +165,8 @@ const nextConfig = {
       beforeFiles: [
         { source: "/api/course-proxy/checkout", destination: "https://api.mostafayasser.com/checkout" },
         { source: "/api/course-proxy/coupon/check", destination: "https://api.mostafayasser.com/coupon/check" },
+        // the unsubscribe link of the welcome email: page (GET) and button (POST)
+        { source: "/api/course-proxy/unsubscribe", destination: "https://api.mostafayasser.com/unsubscribe" },
       ],
     };
   },
