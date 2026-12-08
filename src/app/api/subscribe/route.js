@@ -163,9 +163,10 @@ export async function POST(request) {
       dbData.properties[prop].type === 'title'
     );
 
-    if (titleProp) {
+    // No name typed: leave it empty. It is copied to Brevo and shown as the person's name in emails.
+    if (titleProp && cleanName) {
       properties[titleProp] = {
-        title: [{ text: { content: cleanName || `Subscriber: ${email}` } }],
+        title: [{ text: { content: cleanName } }],
       };
     }
 
