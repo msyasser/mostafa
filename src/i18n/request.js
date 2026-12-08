@@ -36,6 +36,8 @@ export default getRequestConfig(async ({ requestLocale }) => {
         .default,
       DeliveryPage: (await import(`../../messages/${locale}/DeliveryPage.json`))
         .default,
+      DeleteAccountPage: (await import(`../../messages/${locale}/DeleteAccountPage.json`))
+        .default,
       RefundPage: (await import(`../../messages/${locale}/RefundPage.json`))
         .default,
       Subscription: (await import(`../../messages/${locale}/Subscription.json`))

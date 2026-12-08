@@ -1,0 +1,44 @@
+{
+  "title": "Delete your MY Hub account",
+  "effectiveDate": "Last updated: December 8, 2026",
+  "intro": "This page covers the MY Hub app by Mostafa Yasser (computer and phone) and mostafayasser.com, because both use the same account. You can delete your account yourself in the app, or ask us to delete it.",
+  "sections": [
+    {
+      "title": "1. Delete your account in the app",
+      "content": [
+        "Open MY Hub and sign in.",
+        "Open “My account”, then “My details”.",
+        "Scroll to “Delete account” at the bottom of the page and choose “Delete”.",
+        "Type your account email to confirm, then choose “Delete my account”. The account is deleted right away."
+      ]
+    },
+    {
+      "title": "2. Ask us to delete it, without the app",
+      "content": [
+        "Email us at the address below from the email you use for your account, and say that you want to delete your MY Hub account.",
+        "We reply within 2 business days and delete the account within 30 days."
+      ]
+    },
+    {
+      "title": "3. What is deleted",
+      "content": [
+        "The account itself: name, email, phone number and password.",
+        "Registered devices and sign-ins.",
+        "The courses on the account, your progress in them, and your quiz results.",
+        "Your graduation project, your credentials, and messages sent to you in the app.",
+        "If you have a paid course, you lose access to it. Deletion cannot be undone."
+      ]
+    },
+    {
+      "title": "4. What we keep",
+      "content": [
+        "Payment and invoice records are kept for as long as the law requires, because we need them for accounting and refunds.",
+        "The app's activity log is kept without your email."
+      ]
+    }
+  ],
+  "contact": {
+    "title": "5. Contact Us",
+    "text": "To ask for your account to be deleted, or about your data, reach us at:"
+  }
+}

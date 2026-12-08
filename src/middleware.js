@@ -90,6 +90,7 @@ function handle(request) {
       rest.startsWith("/privacy-policy") ||
       rest.startsWith("/terms-of-service") ||
       rest.startsWith("/refund-policy") ||
+      rest.startsWith("/delete-account") ||
       rest.startsWith("/delivery-policy")
     ) {
       return intlMiddleware(request);
