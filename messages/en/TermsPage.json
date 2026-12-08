@@ -1,6 +1,6 @@
 {
   "title": "Terms and Conditions",
-  "effectiveDate": "Effective date: November 14, 2026",
+  "effectiveDate": "Effective date: December 8, 2026",
   "section1": {
     "title": "1. Acceptance of Terms",
     "content": "By accessing this website and purchasing our services or templates, you agree to be bound by these Terms and Conditions. Our services are designed to help you optimize your personal and professional workflows using Notion."
@@ -28,6 +28,10 @@
   "section7": {
     "title": "7. Governing Law",
     "content": "These terms are governed by the laws of Egypt. Any legal disputes shall be handled within the jurisdiction of the courts in Cairo, Egypt."
+  },
+  "section8": {
+    "title": "8. The MY Hub App",
+    "content": "These terms apply to the MY Hub app on computers and phones. The app shows the courses and content available on your account, and it needs an internet connection and an account with a valid email address. You are responsible for keeping your sign-in details private. We may update the app or change some of its features. You can delete your account at any time from inside the app or from the account deletion page at /delete-account. How we handle your data is explained in our Privacy Policy at /privacy-policy."
   },
   "contact": {
     "title": "Contact Us",
