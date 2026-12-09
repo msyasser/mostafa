@@ -170,7 +170,7 @@ const nextConfig = {
         // MY Hub on phones, when the network cannot reach the API itself. Named paths only: never /admin, /internal or /webhooks.
         // "me" and "me/:path+" are separate on purpose: on Vercel an empty ":path*" leaves a slash at the end, which the API answers with 404.
         // Video playlists pass (small text), video segments do NOT: they come straight from R2 and must not use this site's transfer.
-        ...["health", "auth/:path+", "me", "me/:path+", "lessons", "courses", "courses/:path+", "templates", "progress", "progress/:path+", "key/:path", "subs/:path+", "v/:lesson/master.m3u8", "v/:lesson/:quality/index.m3u8"]
+        ...["health", "report", "auth/:path+", "me", "me/:path+", "lessons", "courses", "courses/:path+", "templates", "progress", "progress/:path+", "key/:path", "subs/:path+", "v/:lesson/master.m3u8", "v/:lesson/:quality/index.m3u8"]
           .map((p) => ({ source: `/api/course-proxy/${p}`, destination: `https://api.mostafayasser.com/${p}` })),
       ],
     };
