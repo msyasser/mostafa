@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
-import StoreBadge from "../../../_components/StoreBadge";
+import StoreBadges from "../../../_components/StoreBadge";
 
 // Real screenshots of MY Hub (Store screenshots, demo accounts), one tab per part of the student's day.
 const SHOTS = ["01-lesson-playing", "02-hands-on-lesson", "03-lesson-quiz", "04-graduation-path", "07-templates-library"];
@@ -57,7 +57,7 @@ export default function AppShowcase() {
                 <div>
                     <h3 className="text-2xl font-semibold text-white">{tabs[active].t}</h3>
                     <p className="mt-2 text-[16px] leading-relaxed text-neutral-400">{tabs[active].d}</p>
-                    <StoreBadge locale={locale} place="course-app" className="mt-6" />
+                    <StoreBadges locale={locale} place="course-app" className="mt-6" />
                     <p className="mt-4 text-sm text-neutral-500">{t("note")}</p>
                 </div>
             </div>

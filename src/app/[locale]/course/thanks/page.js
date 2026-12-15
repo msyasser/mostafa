@@ -1,5 +1,5 @@
 import ConfirmationCard from "../../_components/ConfirmationCard";
-import StoreBadge, { storeLive } from "../../_components/StoreBadge";
+import StoreBadges from "../../_components/StoreBadge";
 import PurchaseEvent from "./_components/PurchaseEvent";
 
 // Where people land after buying a course: from Paymob after paying (website or app), or straight from the
@@ -17,21 +17,19 @@ export default async function CourseThanksPage({ params, searchParams }) {
   const query = (await searchParams) || {};
   const isArabic = locale === "ar";
   const granted = query.granted === "1";
-  // With the Store listing live, the official Microsoft badge is the button (below the text).
-  const action = storeLive() ? null : { href: `/${locale}/course/app`, label: isArabic ? "تطبيق MY Hub" : "The MY Hub app" };
 
   const title = granted
     ? isArabic ? "تم تفعيل الكورس" : "Your course is active"
     : isArabic ? "تم الدفع بنجاح" : "Payment received";
 
   return (
-    <ConfirmationCard state="success" title={title} action={action}>
+    <ConfirmationCard state="success" title={title}>
       <PurchaseEvent granted={granted} />
       <p className="mb-2">
         {isArabic ? (
-          <>الكورس بيتشاف جوه تطبيق <bdi>MY Hub</bdi> على ويندوز. حمّله، وسجّل دخولك بنفس الإيميل اللي اشتركت بيه، وهتلاقي الكورس في «كورساتي».</>
+          <>الكورس بيتشاف جوه تطبيق <bdi>MY Hub</bdi> على ويندوز أو ماك أو آيفون. حمّله، وسجّل دخولك بنفس الإيميل اللي اشتركت بيه، وهتلاقي الكورس في «كورساتي».</>
         ) : (
-          "The course is watched inside the MY Hub app on Windows. Install it, sign in with the same email you enrolled with, and the course will be under My courses."
+          "The course is watched inside the MY Hub app on Windows, Mac or iPhone. Install it, sign in with the same email you enrolled with, and the course will be under My courses."
         )}
       </p>
       <p className="mb-2">
@@ -44,7 +42,7 @@ export default async function CourseThanksPage({ params, searchParams }) {
           ? "هيوصلك كمان إيميل فيه تفاصيل الاشتراك. لو ما ظهرش الكورس بعد دقيقتين، اقفل التطبيق وافتحه تاني."
           : "You will also get an email with your enrollment details. If the course does not appear after two minutes, close the app and open it again."}
       </p>
-      <div className="mt-8 flex justify-center"><StoreBadge locale={locale} place="thanks" /></div>
+      <StoreBadges locale={locale} place="thanks" className="mt-8 mx-auto" />
     </ConfirmationCard>
   );
 }

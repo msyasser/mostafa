@@ -12,6 +12,7 @@ export default function AnalyticsEvents() {
             if (!element) return;
             track(element.dataset.track, {
                 place: element.dataset.trackPlace || undefined,
+                store: element.dataset.trackStore || undefined,
                 page_path: window.location.pathname,
                 language: document.documentElement.lang || undefined,
             });
