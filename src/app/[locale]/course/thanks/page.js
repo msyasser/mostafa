@@ -27,9 +27,9 @@ export default async function CourseThanksPage({ params, searchParams }) {
       <PurchaseEvent granted={granted} />
       <p className="mb-2">
         {isArabic ? (
-          <>الكورس بيتشاف جوه تطبيق <bdi>MY Hub</bdi> على ويندوز أو ماك أو آيفون. حمّله، وسجّل دخولك بنفس الإيميل اللي اشتركت بيه، وهتلاقي الكورس في «كورساتي».</>
+          <>الكورس بيتشاف جوه تطبيق <bdi>MY Hub</bdi> على ويندوز أو ماك أو آيفون أو أندرويد. حمّله، وسجّل دخولك بنفس الإيميل اللي اشتركت بيه، وهتلاقي الكورس في «كورساتي».</>
         ) : (
-          "The course is watched inside the MY Hub app on Windows, Mac or iPhone. Install it, sign in with the same email you enrolled with, and the course will be under My courses."
+          "The course is watched inside the MY Hub app on Windows, Mac, iPhone or Android. Install it, sign in with the same email you enrolled with, and the course will be under My courses."
         )}
       </p>
       <p className="mb-2">

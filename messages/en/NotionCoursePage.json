@@ -142,7 +142,7 @@
     "app": {
         "eyebrow": "Where you watch",
         "title": "The course lives in the MY Hub app.",
-        "subtitle": "An app for Windows, Mac and iPhone made for studying: open it, continue, and always know where you are.",
+        "subtitle": "An app for Windows, Mac, iPhone and Android made for studying: open it, continue, and always know where you are.",
         "items": [
             {
                 "t": "Continue where you stopped",
@@ -161,7 +161,7 @@
                 "d": "Once your graduation project is accepted you are awarded the Notion Power User credential in your name, with a code that can be verified on this site."
             }
         ],
-        "note": "Available on Windows, Mac and iPhone. The Android app is not available yet.",
+        "note": "Available on Windows, Mac, iPhone and Android. The Android app downloads straight from this site until it is on Google Play.",
         "tabsLabel": "Inside the MY Hub app",
         "storeSmall": "Get it free from the",
         "storeBig": "Microsoft Store",
@@ -286,7 +286,7 @@
                 },
                 {
                     "t": "Install MY Hub",
-                    "d": "Download the app for free: from the Microsoft Store on Windows, or from the App Store on Mac and iPhone."
+                    "d": "Download the app for free: from the Microsoft Store on Windows, from the App Store on Mac and iPhone, or straight from this site on Android."
                 },
                 {
                     "t": "Sign in and start",
@@ -317,7 +317,7 @@
             },
             {
                 "q": "Where do I watch the course?",
-                "a": "Inside the MY Hub app on Windows, Mac and iPhone. Watching on Android is not available right now."
+                "a": "Inside the MY Hub app on Windows, Mac, iPhone and Android."
             },
             {
                 "q": "How do I pay?",
@@ -337,7 +337,7 @@
             },
             {
                 "q": "What happens after I pay?",
-                "a": "Your account is created with the email you entered, and you get an email. Open the app and sign in with the same email, using a code sent to it or your Google account, and the course is there. On Mac and iPhone, if you signed up with Google, tap “Forgot your password?” the first time."
+                "a": "Your account is created with the email you entered, and you get an email. Open the app and sign in with the same email, using a code sent to it or your Google account, and the course is there. On Mac, iPhone and Android, if you signed up with Google, tap “Forgot your password?” the first time."
             },
             {
                 "q": "What do I get at the end?",
