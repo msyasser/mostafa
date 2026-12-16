@@ -6,30 +6,39 @@ const META_EVENTS = {
     course_purchase: "Purchase",
 };
 
-// Sends a custom event to Google Analytics 4. It uses the same queue as the official gtag snippet,
-// so events fired before gtag.js has loaded (it loads lazily) are replayed once it is ready.
+// Both Google Analytics and the Meta Pixel are set up lazily (after the page is idle). An event fired on page load
+// (a purchase on the thanks page) can come first, so wait for them, up to ~30 s, instead of losing the event.
+const RETRY_MS = 300;
+const MAX_TRIES = 100;
+
+// Sends a custom event to Google Analytics 4 (and to Meta when it is listed above).
 export function track(name, params = {}, options = {}) {
     if (typeof window === "undefined") return;
-    try {
-        window.dataLayer = window.dataLayer || [];
-        // eslint-disable-next-line prefer-rest-params
-        const gtag = function () { window.dataLayer.push(arguments); };
-        gtag("event", name, params);
-    } catch {
-        // analytics must never break the page
-    }
+    sendGoogle(name, params, 0);
     const metaEvent = META_EVENTS[name];
     if (metaEvent) sendMeta(metaEvent, options, 0);
 }
 
-// The Pixel loads lazily (after the page is idle), so an event fired on page load (Purchase on the thanks
-// page) can come before window.fbq exists. Wait for it, up to ~10 s, instead of dropping the event.
+// window.gtag is defined by the snippet in the layout, which also queues the "config" command. Google silently
+// drops events that are queued before "config", so never push to dataLayer before window.gtag exists.
+function sendGoogle(name, params, tries) {
+    try {
+        if (typeof window.gtag === "function") {
+            window.gtag("event", name, params);
+        } else if (tries < MAX_TRIES) {
+            setTimeout(() => sendGoogle(name, params, tries + 1), RETRY_MS);
+        }
+    } catch {
+        // analytics must never break the page
+    }
+}
+
 function sendMeta(metaEvent, options, tries) {
     try {
         if (typeof window.fbq === "function") {
             window.fbq("track", metaEvent, { content_name: "notion-course", ...(options.value > 0 ? { value: options.value, currency: options.currency || "EGP" } : {}) }, options.eventId ? { eventID: options.eventId } : undefined);
-        } else if (tries < 33) {
-            setTimeout(() => sendMeta(metaEvent, options, tries + 1), 300);
+        } else if (tries < MAX_TRIES) {
+            setTimeout(() => sendMeta(metaEvent, options, tries + 1), RETRY_MS);
         }
     } catch {
         // same rule for the Meta Pixel
