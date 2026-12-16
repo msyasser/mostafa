@@ -8,6 +8,7 @@ import { captureAttribution, attributionForCheckout } from "@/src/lib/attributio
 import { isPossiblePhoneNumber } from "react-phone-number-input";
 import CustomPhoneInput from "@/src/app/[locale]/_components/CustomPhoneInput";
 import { course } from "../_data/course";
+import { publishCoupon } from "./CoursePrice";
 
 const field =
     "h-12 w-full rounded-lg border border-[#857564] bg-neutral-950 px-3.5 text-[15px] text-white placeholder:text-neutral-500 focus:border-main focus:outline-none focus-visible:ring-2 focus-visible:ring-[#f4d9b6]";
@@ -65,6 +66,11 @@ function PayForm() {
     const [coupon, setCoupon] = useState(null); // { code, finalCents, priceCents } once accepted
     const [couponState, setCouponState] = useState("idle"); // idle | checking | error
     const [couponMsg, setCouponMsg] = useState("");
+    // The other prices on the page follow the coupon accepted here, and go back when it is removed or refused.
+    useEffect(() => {
+        publishCoupon(coupon);
+        return () => publishCoupon(null);
+    }, [coupon]);
     const [geo, setGeo] = useState("EG");
     // keep the campaign tags of this visit (utm_*, fbclid) so the order can be tied to the campaign
     useEffect(() => { captureAttribution(); }, []);

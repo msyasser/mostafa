@@ -218,6 +218,8 @@
         "title": "All of it in one enrollment.",
         "priceValue": "1,500",
         "priceUnit": "EGP",
+        "oldPrice": "Original price:",
+        "newPrice": "Price after discount:",
         "priceNote": "one-time payment · lifetime access",
         "includesTitle": "What you get",
         "includes": [

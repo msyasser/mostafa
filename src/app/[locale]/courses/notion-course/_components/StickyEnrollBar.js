@@ -2,6 +2,7 @@
 
 import { ArrowRight } from "lucide-react";
 import { useEffect, useState } from "react";
+import { PriceLine } from "./CoursePrice";
 
 // Floating "Enroll" button: a full-width bar on phones, a pill at the corner on larger screens.
 // It appears once the hero buttons have scrolled out of view and hides while the enrollment box is on screen.
@@ -50,7 +51,7 @@ export default function StickyEnrollBar({ label, sub }) {
             >
                 <span className="flex-1 leading-tight md:pe-2">
                     <b className="block text-[15px] font-bold">{label}</b>
-                    <small className="text-xs opacity-80">{sub}</small>
+                    <small className="text-xs opacity-80"><PriceLine text={sub} /></small>
                 </span>
                 <span className="grid size-9 shrink-0 place-items-center rounded-full bg-neutral-900 text-main">
                     <ArrowRight className="size-[18px] rtl:-scale-x-100" strokeWidth={2.75} aria-hidden="true" />

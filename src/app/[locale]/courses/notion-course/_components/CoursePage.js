@@ -7,6 +7,7 @@ import { CREDLY_BADGE_URL } from "@/src/app/[locale]/_data/credentials";
 import { course } from "../_data/course";
 import { sections } from "../_data/curriculum";
 import EnrollForm from "./EnrollForm";
+import { BigPrice, PriceLine } from "./CoursePrice";
 import AppShowcase from "./AppShowcase";
 import StickyEnrollBar from "./StickyEnrollBar";
 import FreeLessonButton from "./FreeLessonButton";
@@ -91,7 +92,7 @@ function Hero() {
                             {t("ctaCurriculum")}
                         </a>
                     </div>
-                    <p className="mt-3 text-[13px] text-neutral-400">{t("note")}</p>
+                    <p className="mt-3 text-[13px] text-neutral-400"><PriceLine text={t("note")} newClassName="text-main" /></p>
                 </div>
 
                 <div className="grid grid-cols-6 gap-3.5">
@@ -439,10 +440,7 @@ function Enroll() {
                 <SectionHead eyebrow={t("eyebrow")} title={t("title")} />
                 <div className="grid gap-4 rounded-[26px] border border-main bg-[radial-gradient(600px_300px_at_90%_0,rgba(215,177,128,0.18),transparent_70%)] bg-main/[0.04] p-6 md:grid-cols-[1.15fr_1fr] md:gap-10 md:p-10">
                     <div>
-                        <div className="flex flex-wrap items-end gap-x-3 gap-y-1">
-                            <span className="text-[64px] font-semibold leading-none text-main"><bdi dir="ltr">{t("priceValue")}</bdi></span>
-                            <span className="pb-2 text-lg text-white">{t("priceUnit")}</span>
-                        </div>
+                        <BigPrice />
                         <p className="mt-1.5 text-sm text-neutral-400">{t("priceNote")}</p>
 
                         <h3 className="mb-3 mt-7 text-xl font-semibold text-white">{t("includesTitle")}</h3>
