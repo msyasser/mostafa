@@ -140,7 +140,7 @@ export default async function TasksWidgetPage({ params }) {
 
                 <section className="mt-16">
                     <h2 className="mb-6 text-3xl font-semibold">{t("platformsTitle")}</h2>
-                    <div className="grid gap-4 md:grid-cols-3">
+                    <div className="grid gap-4 md:grid-cols-2">
                         {platforms.map((platform) => (
                             <div key={platform.id} className={`${card} p-6`}>
                                 <h3 className="text-xl font-semibold text-white">{platform.t}</h3>

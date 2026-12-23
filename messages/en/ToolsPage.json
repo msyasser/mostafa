@@ -75,11 +75,11 @@
     "tasksWidget": {
         "badge": "Free · Windows, Mac, iPhone and Android",
         "title": "Notion Tasks Widget",
-        "cardText": "Today's Notion tasks on Windows, Mac and iPhone. Check them off and add new ones without opening Notion.",
+        "cardText": "Today's Notion tasks on Windows, Mac, iPhone and Android. Check them off and add new ones without opening Notion.",
         "cardCta": "Learn more",
-        "metaTitle": "Notion Tasks Widget for Windows, Mac and iPhone",
-        "metaDescription": "A free app that shows today's tasks from your Notion tasks database on Windows, Mac and iPhone. Check them off, move them to the next day and add new ones. In Arabic and English.",
-        "subtitle": "Today's tasks from your Notion tasks database, on your Windows or Mac desktop and on your iPhone Home Screen. Check them off, move them to the next day and add new ones in seconds, in Arabic or English.",
+        "metaTitle": "Notion Tasks Widget for Windows, Mac, iPhone and Android",
+        "metaDescription": "A free app that shows today's tasks from your Notion tasks database on Windows, Mac, iPhone and Android. Check them off, move them to the next day and add new ones. In Arabic and English.",
+        "subtitle": "Today's tasks from your Notion tasks database, on your Windows or Mac desktop and on your iPhone or Android home screen. Check them off, move them to the next day and add new ones in seconds, in Arabic or English.",
         "downloadTitle": "Get it free",
         "platforms": {
             "windows": "Windows",
@@ -127,6 +127,16 @@
                     "Check a task off right from the widget, or tap + to open a quick box for a new one.",
                     "A larger text option, and Arabic or English for each widget."
                 ]
+            },
+            {
+                "id": "android",
+                "t": "Android",
+                "req": "Android 7 or later",
+                "items": [
+                    "Three home screen widgets: today's task list, your next task and a progress ring.",
+                    "Check a task off right from the widget, or tap + to open a quick box for a new one.",
+                    "The widgets follow the accent color you choose in the app."
+                ]
             }
         ],
         "featuresTitle": "On every platform",
@@ -158,8 +168,8 @@
         "privacyTitle": "Your privacy",
         "privacy": [
             "Your tasks travel between your device and Notion and are not stored on our servers.",
-            "On Mac and iPhone: no ads, no analytics, no tracking.",
-            "On Windows: the connection token is kept in Windows Credential Manager.",
+            "On Mac, iPhone and Android: no ads, no analytics, no tracking.",
+            "On Windows, the connection token is kept in Windows Credential Manager. On Android, it is kept in the app's private storage on your phone.",
             "The email newsletter is optional: if you subscribe, we keep your name and email to send it to you."
         ],
         "privacyLink": "Privacy policy",
