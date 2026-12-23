@@ -14,7 +14,7 @@ export const tasksWidget = {
     privacyUrl: "https://auth.mostafayasser.com/tasks-widget/privacy",
     // Screenshots, one set per language: /public/tasks-widget/<locale>/<name>.webp. The first Windows one is the page's main image.
     screenshots: {
-        windows: { names: ["overview", "actions", "connect", "style", "languages"], width: 1600, height: 900 },
+        windows: { names: ["overview", "actions", "connect-notion", "style", "languages"], width: 1600, height: 900 },
         mac: { names: ["mac-today", "mac-quick-add", "mac-settings", "mac-light"], width: 1000, height: 750 },
         // The App Store shows the same English iPhone set on its Arabic page, so both folders hold these.
         iphone: { names: ["iphone-widgets", "iphone-large-widget", "iphone-today", "iphone-style"], width: 540, height: 1171 },

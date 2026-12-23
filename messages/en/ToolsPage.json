@@ -183,7 +183,7 @@
         "shotAlts": {
             "overview": "Today's tasks in the widget on Windows",
             "actions": "Checking off, adding and moving tasks",
-            "connect": "Connecting a Notion tasks database",
+            "connect-notion": "Connecting a Notion tasks database",
             "style": "Style settings",
             "languages": "The layout in Arabic and English",
             "mac-today": "Today's tasks on the Mac desktop",
