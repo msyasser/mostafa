@@ -5,8 +5,10 @@ export const tasksWidget = {
         { id: "windows", store: "microsoft", url: "https://apps.microsoft.com/detail/9MW20B1ZX6ML", place: "microsoft_store" },
         { id: "mac", store: "apple", url: "https://apps.apple.com/us/app/tasks-widget-for-notion/id6839749862?platform=mac", place: "app_store_mac" },
         { id: "iphone", store: "apple", url: "https://apps.apple.com/us/app/tasks-widget-for-notion/id6839749862", place: "app_store_iphone" },
-        // Android is in closed testing: fill in the Google Play address once the listing is public.
-        { id: "android", store: "google", url: "", place: "google_play" },
+        // Android, until the Google Play release is public. The file must be the "Signed, universal APK" from Play Console
+        // (App bundle explorer > Downloads), never a local build: only Google's signature lets people update from Google
+        // Play later. When Google Play is public: put its address and badge here and delete the file.
+        { id: "android", store: "apk", url: "/downloads/Tasks-Widget-Android-3.3.3.apk", place: "android_apk", file: true },
     ],
     notionGalleryUrl: "https://www.notion.com/connections/tasks-widget",
     privacyUrl: "https://auth.mostafayasser.com/tasks-widget/privacy",

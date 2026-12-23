@@ -73,7 +73,7 @@
     "themeLightFull": "light mode",
     "themeDarkFull": "dark mode",
     "tasksWidget": {
-        "badge": "Free · Windows, Mac and iPhone",
+        "badge": "Free · Windows, Mac, iPhone and Android",
         "title": "Notion Tasks Widget",
         "cardText": "Today's Notion tasks on Windows, Mac and iPhone. Check them off and add new ones without opening Notion.",
         "cardCta": "Learn more",
@@ -92,6 +92,8 @@
             "apple": "Download on the App Store"
         },
         "comingSoon": "Coming soon on Google Play",
+        "downloadApk": "Download <bdi>APK</bdi>",
+        "apkNote": "On Android (7 or later): open the file after it downloads. If your phone asks, allow installs from your browser.",
         "notionGallery": "Also listed in Notion's integration gallery",
         "requirements": "You need a Notion account and a tasks database with a Status property and a Date property.",
         "platformsTitle": "Made for each device",
@@ -148,7 +150,7 @@
         ],
         "howTitle": "How to start",
         "steps": [
-            "Get the app from your device's store.",
+            "Get the app on your device.",
             "Click Connect with Notion and approve on Notion's page.",
             "If you don't have a tasks database, duplicate the free TaskHub template while connecting and the app picks its tasks database on its own.",
             "Today's tasks appear in front of you."

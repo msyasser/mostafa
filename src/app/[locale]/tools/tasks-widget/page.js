@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { Download } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/src/i18n/navigation";
 import { tasksWidget } from "../_data/tasksWidget";
@@ -56,20 +57,27 @@ function Downloads({ t, lang }) {
                         <li key={store.id}>
                             <a
                                 href={store.url}
-                                target="_blank"
-                                rel="noopener noreferrer"
+                                {...(store.file ? { download: true } : { target: "_blank", rel: "noopener noreferrer" })}
                                 data-track="tasks_widget_store_click"
                                 data-track-place={store.place}
                                 className={`${row} transition-colors duration-150 hover:bg-[#211C17] focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#F4D9B6]`}
                             >
                                 {name}
-                                {/* eslint-disable-next-line @next/next/no-img-element -- fixed-size vector badge, nothing to optimise */}
-                                <img src={badge.src} alt={t(`storeAlt.${store.store}`)} width={badge.width} height={40} className={`h-10 w-auto max-w-none shrink-0 ${badge.outline}`} />
+                                {store.file ? (
+                                    <span className="inline-flex h-10 w-[146px] shrink-0 items-center justify-center gap-2 rounded-[5px] bg-black text-sm font-medium text-white ring-1 ring-[#A6A6A6]">
+                                        <Download size={18} aria-hidden="true" />
+                                        <span>{t.rich("downloadApk", { bdi: (chunks) => <bdi>{chunks}</bdi> })}</span>
+                                    </span>
+                                ) : (
+                                    // eslint-disable-next-line @next/next/no-img-element -- fixed-size vector badge, nothing to optimise
+                                    <img src={badge.src} alt={t(`storeAlt.${store.store}`)} width={badge.width} height={40} className={`h-10 w-auto max-w-none shrink-0 ${badge.outline}`} />
+                                )}
                             </a>
                         </li>
                     );
                 })}
             </ul>
+            <p className="mt-3 text-[13px] leading-relaxed text-neutral-400">{t("apkNote")}</p>
             <a
                 href={tasksWidget.notionGalleryUrl}
                 target="_blank"
