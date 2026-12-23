@@ -73,60 +73,116 @@
     "themeLightFull": "light mode",
     "themeDarkFull": "dark mode",
     "tasksWidget": {
-        "badge": "Desktop app",
+        "badge": "Free · Windows, Mac and iPhone",
         "title": "Notion Tasks Widget",
-        "cardText": "Today's Notion tasks right on your desktop. Light, fast, and no need to open Notion.",
+        "cardText": "Today's Notion tasks on Windows, Mac and iPhone. Check them off and add new ones without opening Notion.",
         "cardCta": "Learn more",
-        "metaTitle": "Notion Tasks Widget for Windows",
-        "metaDescription": "A small Windows widget that shows today's tasks from your Notion database, so you can complete and reschedule them in one click. Free on the Microsoft Store.",
-        "subtitle": "A small widget that lives in your system tray and shows today's tasks from your Notion database. Check them off or move them to tomorrow in one click.",
-        "windowsLabel": "Windows: free on the Microsoft Store",
-        "windowsButton": "Get it from the Microsoft Store",
-        "androidLabel": "Android: coming soon on Google Play",
-        "featuresTitle": "What it does",
-        "features": [
+        "metaTitle": "Notion Tasks Widget for Windows, Mac and iPhone",
+        "metaDescription": "A free app that shows today's tasks from your Notion tasks database on Windows, Mac and iPhone. Check them off, move them to the next day and add new ones. In Arabic and English.",
+        "subtitle": "Today's tasks from your Notion tasks database, on your Windows or Mac desktop and on your iPhone Home Screen. Check them off, move them to the next day and add new ones in seconds, in Arabic or English.",
+        "downloadTitle": "Get it free",
+        "platforms": {
+            "windows": "Windows",
+            "mac": "Mac",
+            "iphone": "iPhone",
+            "android": "Android"
+        },
+        "storeAlt": {
+            "microsoft": "Download from the Microsoft Store",
+            "apple": "Download on the App Store"
+        },
+        "comingSoon": "Coming soon on Google Play",
+        "notionGallery": "Also listed in Notion's integration gallery",
+        "requirements": "You need a Notion account and a tasks database with a Status property and a Date property.",
+        "platformsTitle": "Made for each device",
+        "platformDetails": [
             {
-                "t": "Lives in the system tray",
-                "d": "Click the icon to show or hide it, and right-click for the menu."
+                "id": "windows",
+                "t": "Windows",
+                "req": "From the Microsoft Store",
+                "items": [
+                    "A small widget that lives in your system tray: click the icon to show or hide it, right-click for the menu.",
+                    "Ctrl+N to add a task, Ctrl+R to sync, Alt+arrows to change day.",
+                    "Dark, light or follow Windows, with your accent color, transparency and font size."
+                ]
             },
             {
+                "id": "mac",
+                "t": "Mac",
+                "req": "macOS 13 or later",
+                "items": [
+                    "A small window on your desktop and an icon in the menu bar.",
+                    "Press ⌘N to add a task and ⌘R to sync.",
+                    "Opens at login if you turn it on."
+                ]
+            },
+            {
+                "id": "iphone",
+                "t": "iPhone",
+                "req": "iOS 15 or later; widgets need iOS 17 or later",
+                "items": [
+                    "Five widget choices: a clear list, a progress ring and your next task.",
+                    "Check a task off right from the widget, or tap + to open a quick box for a new one.",
+                    "A larger text option, and Arabic or English for each widget."
+                ]
+            }
+        ],
+        "featuresTitle": "On every platform",
+        "features": [
+            {
                 "t": "Connect to Notion in one click",
-                "d": "Approve on Notion's page and the app finishes on its own. No tokens or database IDs to copy."
+                "d": "Tap Connect with Notion and choose what to share. The app finishes on its own, with no database IDs to copy."
             },
             {
                 "t": "Instant check-off",
-                "d": "Mark a task done and it updates right away. Switching between days is quick."
+                "d": "Mark a task done and it updates in Notion right away. Switching between days is quick."
             },
             {
-                "t": "Move, open or delete",
-                "d": "Move a task to tomorrow, open it in Notion, or delete it (it goes to Notion's trash, so you can restore it). Double-click a task to rename it."
-            },
-            {
-                "t": "Your style",
-                "d": "Dark, light or follow Windows, with your accent color, transparency and font size."
-            },
-            {
-                "t": "Keyboard shortcuts",
-                "d": "Ctrl+N to add, Ctrl+R to sync, Alt+arrows to change day, Ctrl+, for settings."
+                "t": "Move, rename or delete",
+                "d": "Move a task to the next day, rename it, or delete it (it goes to Notion's trash, so you can restore it)."
             },
             {
                 "t": "Arabic and English",
-                "d": "A full right-to-left layout, plus an option for Arabic numerals."
-            },
-            {
-                "t": "Your privacy",
-                "d": "The connection token is kept in Windows Credential Manager, and your data goes straight to Notion only."
+                "d": "A full right-to-left Arabic layout, or English."
             }
         ],
         "howTitle": "How to start",
         "steps": [
-            "Get the widget from the Microsoft Store.",
+            "Get the app from your device's store.",
             "Click Connect with Notion and approve on Notion's page.",
             "If you don't have a tasks database, duplicate the free TaskHub template while connecting and the app picks its tasks database on its own.",
-            "Today's tasks appear on your desktop."
+            "Today's tasks appear in front of you."
         ],
-        "requirements": "You need a Notion account and a tasks database with a Status property and a Date property.",
+        "privacyTitle": "Your privacy",
+        "privacy": [
+            "Your tasks travel between your device and Notion and are not stored on our servers.",
+            "On Mac and iPhone: no ads, no analytics, no tracking.",
+            "On Windows: the connection token is kept in Windows Credential Manager.",
+            "The email newsletter is optional: if you subscribe, we keep your name and email to send it to you."
+        ],
+        "privacyLink": "Privacy policy",
+        "independent": "Tasks Widget is an independent app. It is not affiliated with or endorsed by Notion Labs, Inc.",
         "screenshotsTitle": "Screenshots",
+        "shotsGroups": {
+            "windows": "Windows",
+            "mac": "Mac",
+            "iphone": "iPhone"
+        },
+        "shotAlts": {
+            "overview": "Today's tasks in the widget on Windows",
+            "actions": "Checking off, adding and moving tasks",
+            "connect": "Connecting a Notion tasks database",
+            "style": "Style settings",
+            "languages": "The layout in Arabic and English",
+            "mac-today": "Today's tasks on the Mac desktop",
+            "mac-quick-add": "Adding a task on Mac",
+            "mac-settings": "Style settings on Mac",
+            "mac-light": "The light theme on Mac",
+            "iphone-widgets": "Three task widgets on the iPhone Home Screen",
+            "iphone-large-widget": "A large widget with today's tasks on iPhone",
+            "iphone-today": "Today's tasks in the app on iPhone",
+            "iphone-style": "Style settings on iPhone"
+        },
         "templateText": "Need a ready-made tasks database? The TaskHub template is free.",
         "templateCta": "See the TaskHub template",
         "backToTools": "All tools"
