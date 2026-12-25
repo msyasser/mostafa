@@ -647,7 +647,7 @@ const templates = [
   {
     id: 51,
     name: "Ramadan Competition",
-    name_ar: "مسابقة رمضان",
+    name_ar: "سباق رمضان",
     slug: "ramadan-competition",
     premium: true,
     category: "islam",
