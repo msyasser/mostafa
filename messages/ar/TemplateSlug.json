@@ -3,13 +3,14 @@
   "showMore": "شوف قوالب أكتر",
   "templateLanguage": "لغة القالب",
   "premiumOffer": {
-    "title": "عرض خاص!",
-    "subtitle": "احصل على خصم 30% على قالبك المميز",
+    "title": "عرض العام الجديد 2027",
+    "subtitle": "خصم 50% على كل قوالب نوشن المدفوعة",
+    "badge": "خصم 50%",
     "couponDescription": "استخدم كود الخصم ده وانت بتدفع:",
     "copy": "انسخ",
     "copied": "اتنسخ!",
     "templateInfo": "صالح لقالب {templateName}",
-    "expiryInfo": "العرض بينتهي خلال 24 ساعة",
+    "expiryInfo": "العرض مستمر لحد 31 يناير 2027",
     "maybeLater": "مش دلوقتي",
     "getOffer": "خد العرض"
   },

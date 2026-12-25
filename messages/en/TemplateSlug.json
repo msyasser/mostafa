@@ -3,13 +3,14 @@
   "showMore": "Show more templates",
   "templateLanguage": "Template Language",
   "premiumOffer": {
-    "title": "Special Offer!",
-    "subtitle": "Get 30% off your premium template",
+    "title": "New Year 2027 Offer",
+    "subtitle": "50% off all paid Notion templates",
+    "badge": "50% OFF",
     "couponDescription": "Use this coupon code at checkout:",
     "copy": "Copy",
     "copied": "Copied!",
     "templateInfo": "Valid for {templateName} template",
-    "expiryInfo": "Offer expires in 24 hours",
+    "expiryInfo": "Offer ends January 31, 2027",
     "maybeLater": "Maybe Later",
     "getOffer": "Get Offer"
   },

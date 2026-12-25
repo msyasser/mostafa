@@ -5,6 +5,9 @@ import { useLocale, useTranslations } from "next-intl";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, Copy, Check, Gift, Percent } from "lucide-react";
 
+// Notion Marketplace coupon: 50% off all templates, 2026-12-25 to 2027-01-31. The popup stops showing when it ends.
+const OFFER = { couponCode: "NEWYEAR50", endsAt: Date.UTC(2027, 1, 1) };
+
 export default function PremiumOfferPopup({ template, isOpen, onClose }) {
   const t = useTranslations("TemplateSlug");
   const locale = useLocale();
@@ -12,8 +15,7 @@ export default function PremiumOfferPopup({ template, isOpen, onClose }) {
   const [copied, setCopied] = useState(false);
   const [mounted, setMounted] = useState(false);
 
-  // Coupon code - MS30 for 30% off
-  const couponCode = "MS30";
+  const { couponCode, endsAt } = OFFER;
 
   useEffect(() => {
     setMounted(true);
@@ -29,7 +31,7 @@ export default function PremiumOfferPopup({ template, isOpen, onClose }) {
     }
   };
 
-  if (!mounted) return null;
+  if (!mounted || Date.now() >= endsAt) return null;
 
   return (
     <AnimatePresence>
@@ -83,6 +85,8 @@ export default function PremiumOfferPopup({ template, isOpen, onClose }) {
             <div className={`p-3 space-y-3 ${isRtl ? "text-right" : "text-left"}`}>
               {/* Discount Badge */}
               <div className="text-center">
+                {/* The header is hidden on small screens, so the occasion is named here */}
+                <p className="mb-1.5 px-8 text-sm font-bold text-neutral-900 dark:text-white sm:hidden">{t("premiumOffer.title")}</p>
                 <motion.div
                   initial={{ scale: 0 }}
                   animate={{ scale: 1 }}
@@ -90,7 +94,7 @@ export default function PremiumOfferPopup({ template, isOpen, onClose }) {
                   className="inline-flex items-center gap-1 bg-main/10 text-main px-2 py-1 rounded-full text-xs font-bold"
                 >
                   <Percent className="w-3 h-3" />
-                  30% OFF
+                  {t("premiumOffer.badge")}
                 </motion.div>
               </div>
 
@@ -127,6 +131,8 @@ export default function PremiumOfferPopup({ template, isOpen, onClose }) {
                   </div>
                 </div>
               </div>
+
+              <p className="text-center text-xs text-neutral-600 dark:text-neutral-400">{t("premiumOffer.expiryInfo")}</p>
 
               {/* Action Buttons - Hidden on small screens */}
               <div className="hidden sm:flex gap-2">
