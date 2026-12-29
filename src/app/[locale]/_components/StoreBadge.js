@@ -1,4 +1,4 @@
-import { Download } from "lucide-react";
+import AndroidStepsDialog from "./AndroidStepsDialog";
 
 // Where to get the MY Hub app: one row per platform, each with the store's official badge. Windows is on the
 // Microsoft Store; Mac and iPhone share one App Store listing.
@@ -8,11 +8,7 @@ import { Download } from "lucide-react";
 // `place` says which page was clicked; on the Microsoft link it is also the campaign id (cid) in Partner Center.
 const MICROSOFT_ID = "9NGS8111LT4V";
 const APP_STORE_URL = "https://apps.apple.com/app/id6839750899";
-// Android, until the Google Play release is public. The file must be the "Signed, universal APK" from Play Console
-// (App bundle explorer > Downloads), never a local build: only Google's signature lets people update from Google Play
-// later, and a build signed with another key counts as a new device on the account.
-// When Google Play is public: replace this row with the Google Play badge and delete the file.
-const ANDROID_APK = "/downloads/MY-Hub-Android-1.0.3.apk";
+// Android is in closed testing on Google Play, so its row opens a popup with the steps: see AndroidStepsDialog.js.
 
 // The Microsoft row shows only when its listing address is set.
 function microsoftLive() {
@@ -41,7 +37,6 @@ export default function StoreBadges({ locale, place, className = "" }) {
       alt: ar ? "نزّله من App Store" : "Download on the App Store",
       width: 120,
     },
-    { id: "android-apk", href: ANDROID_APK, platform: ar ? "أندرويد" : "Android", file: true },
   ].filter(Boolean);
 
   return (
@@ -51,30 +46,27 @@ export default function StoreBadges({ locale, place, className = "" }) {
         <li key={store.id}>
           <a
             href={store.href}
-            {...(store.file ? { download: true } : { target: "_blank", rel: "noopener noreferrer" })}
+            target="_blank"
+            rel="noopener noreferrer"
             data-track="course_store_click"
             data-track-place={place}
             data-track-store={store.id}
             className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 px-4 py-3 transition-colors duration-150 hover:bg-[#211C17] focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#F4D9B6]"
           >
             <span className="whitespace-nowrap text-start text-sm font-medium leading-snug text-[#FAF7F2]">{store.platform}</span>
-            {store.file ? (
-              <span className="inline-flex h-10 w-[146px] shrink-0 items-center justify-center gap-2 rounded-[5px] bg-black text-sm font-medium text-white ring-1 ring-[#A6A6A6]">
-                <Download size={18} aria-hidden="true" />
-                {ar ? <span>تنزيل <bdi>APK</bdi></span> : "Download APK"}
-              </span>
-            ) : (
-            // eslint-disable-next-line @next/next/no-img-element -- fixed-size vector badge, nothing to optimise
+            {/* eslint-disable-next-line @next/next/no-img-element -- fixed-size vector badge, nothing to optimise */}
             <img src={store.badge} alt={store.alt} width={store.width} height={40} className={`h-10 w-auto max-w-none shrink-0 ${store.outline || ""}`} />
-            )}
           </a>
         </li>
       ))}
+      <li>
+        <AndroidStepsDialog locale={locale} place={place} />
+      </li>
     </ul>
     <p className="mt-3 text-start text-[13px] leading-relaxed text-[#BDB3A7]">
       {ar
-        ? "على أندرويد (8 أو أحدث): افتح الملف بعد التحميل، ولو الموبايل سألك، اسمح بالتثبيت من المتصفح."
-        : "On Android (8 or later): open the file after it downloads. If your phone asks, allow installs from your browser."}
+        ? "بعد التنزيل، سجّل دخول بنفس الإيميل اللي اشتريت بيه الكورس."
+        : "After installing, sign in with the email you bought the course with."}
     </p>
     </div>
   );

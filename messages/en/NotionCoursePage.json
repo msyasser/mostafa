@@ -161,7 +161,7 @@
                 "d": "Once your graduation project is accepted you are awarded the Notion Power User credential in your name, with a code that can be verified on this site."
             }
         ],
-        "note": "Available on Windows, Mac, iPhone and Android. The Android app downloads straight from this site until it is on Google Play.",
+        "note": "Available on Windows, Mac, iPhone and Android. The Android app is in testing on Google Play. Tap “How to install” to see the steps.",
         "tabsLabel": "Inside the MY Hub app",
         "storeSmall": "Get it free from the",
         "storeBig": "Microsoft Store",
@@ -288,7 +288,7 @@
                 },
                 {
                     "t": "Install MY Hub",
-                    "d": "Download the app for free: from the Microsoft Store on Windows, from the App Store on Mac and iPhone, or straight from this site on Android."
+                    "d": "Download the app for free: from the Microsoft Store on Windows, from the App Store on Mac and iPhone, or from Google Play on Android after you join the test."
                 },
                 {
                     "t": "Sign in and start",
