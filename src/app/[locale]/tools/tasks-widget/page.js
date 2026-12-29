@@ -2,6 +2,7 @@ import Image from "next/image";
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/src/i18n/navigation";
 import { tasksWidget } from "../_data/tasksWidget";
+import AndroidSteps from "./_components/AndroidSteps";
 
 const card = "rounded-[18px] border border-main/20 bg-white/[0.045]";
 
@@ -30,13 +31,16 @@ export async function generateMetadata({ params }) {
     };
 }
 
-// One row per platform with the store's official badge; Android lists its Google Play steps, and a platform without a
-// listing says "coming soon".
+// One row per platform with the store's official badge; Android opens a popup with its Google Play steps, and a platform
+// without a listing says "coming soon".
 function Downloads({ t, lang }) {
     const badges = {
         microsoft: { src: `/badges/ms-store-${lang}-dark.svg`, width: 146, outline: "rounded-[5px] ring-1 ring-[#A6A6A6]" },
         apple: { src: `/badges/app-store-${lang}.svg`, width: 120, outline: "" },
+        // Google's own PNG (play.google.com badges), with only its empty margin cut off.
+        google: { src: `/badges/google-play-${lang}.png`, width: 134 },
     };
+    const bdi = (chunks) => <bdi className="whitespace-nowrap">{chunks}</bdi>;
     return (
         <div className="w-full max-w-[380px]">
             <h2 className="mb-3 text-sm font-semibold text-neutral-300">{t("downloadTitle")}</h2>
@@ -46,26 +50,21 @@ function Downloads({ t, lang }) {
                     const name = <span className="text-sm font-medium text-[#FAF7F2]">{t(`platforms.${store.id}`)}</span>;
                     if (store.steps) {
                         return (
-                            <li key={store.id} className="px-4 pb-2 pt-3">
-                                {name}
-                                <ol className="mt-1">
-                                    {store.steps.map((step, index) => (
-                                        <li key={step.id}>
-                                            <a
-                                                href={step.url}
-                                                target="_blank"
-                                                rel="noopener noreferrer"
-                                                data-track="tasks_widget_store_click"
-                                                data-track-place={step.place}
-                                                className="-mx-4 flex items-center gap-3 px-4 py-2 transition-colors duration-150 hover:bg-[#211C17] focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#F4D9B6]"
-                                            >
-                                                <span className="grid size-6 shrink-0 place-items-center rounded-full border border-main text-xs font-semibold text-main">{index + 1}</span>
-                                                <span className="min-w-0 flex-1 text-[13px] leading-snug text-neutral-300">{t.rich(`androidSteps.${step.id}.text`, { bdi: (chunks) => <bdi>{chunks}</bdi> })}</span>
-                                                <span className="inline-flex h-10 w-[76px] shrink-0 items-center justify-center rounded-[5px] bg-black text-sm font-medium text-white ring-1 ring-[#A6A6A6]">{t(`androidSteps.${step.id}.button`)}</span>
-                                            </a>
-                                        </li>
-                                    ))}
-                                </ol>
+                            <li key={store.id}>
+                                <AndroidSteps
+                                    name={t(`platforms.${store.id}`)}
+                                    badge={{ ...badges.google, alt: t("storeAlt.google") }}
+                                    title={t("androidSteps.title")}
+                                    intro={t("androidSteps.intro")}
+                                    help={t.rich("androidSteps.help", { bdi })}
+                                    closeLabel={t("androidSteps.close")}
+                                    steps={store.steps.map((step) => ({
+                                        ...step,
+                                        title: t(`androidSteps.${step.id}.title`),
+                                        text: t.rich(`androidSteps.${step.id}.text`, { bdi }),
+                                        button: t(`androidSteps.${step.id}.button`),
+                                    }))}
+                                />
                             </li>
                         );
                     }
@@ -96,7 +95,6 @@ function Downloads({ t, lang }) {
                     );
                 })}
             </ul>
-            <p className="mt-3 text-[13px] leading-relaxed text-neutral-400">{t("androidNote")}</p>
             <a
                 href={tasksWidget.notionGalleryUrl}
                 target="_blank"

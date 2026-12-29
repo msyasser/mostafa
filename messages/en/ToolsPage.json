@@ -89,15 +89,31 @@
         },
         "storeAlt": {
             "microsoft": "Download from the Microsoft Store",
-            "apple": "Download on the App Store"
+            "apple": "Download on the App Store",
+            "google": "Get it on Google Play"
         },
         "comingSoon": "Coming soon on Google Play",
         "androidSteps": {
-            "group": { "text": "Join the group with the Google account on your phone", "button": "Join" },
-            "optin": { "text": "Open the link and tap Become a tester", "button": "Open" },
-            "install": { "text": "Install Tasks Widget from Google Play", "button": "Install" }
+            "title": "Install the widget on Android",
+            "intro": "3 steps, in order, all with the same Google account you use on your phone.",
+            "group": {
+                "title": "Join the group",
+                "text": "Open the group and make sure you are signed in with the Google account on your phone. Tap Join group, then confirm on the next screen.",
+                "button": "Open the group"
+            },
+            "optin": {
+                "title": "Turn on the download for your account",
+                "text": "Open the activation page with the same account and tap Become a tester. Once the page confirms you have joined, go to the next step.",
+                "button": "Open the activation page"
+            },
+            "install": {
+                "title": "Install the app",
+                "text": "On your phone, open Tasks Widget on Google Play and tap Install.",
+                "button": "Open Google Play"
+            },
+            "help": "If Google Play says the app was not found, check that it is using the account you joined with, wait a few minutes and try again. The app needs Android 7 or later.",
+            "close": "Close"
         },
-        "androidNote": "On Android (7 or later): follow the steps in order with the same Google account, so the app shows up for you on Google Play.",
         "notionGallery": "Also listed in Notion's integration gallery",
         "requirements": "You need a Notion account and a tasks database with a Status property and a Date property.",
         "platformsTitle": "Made for each device",

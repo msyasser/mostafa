@@ -89,15 +89,31 @@
         },
         "storeAlt": {
             "microsoft": "نزّله من Microsoft Store",
-            "apple": "نزّله من App Store"
+            "apple": "نزّله من App Store",
+            "google": "نزّله من Google Play"
         },
         "comingSoon": "قريبًا على Google Play",
         "androidSteps": {
-            "group": { "text": "ادخل الجروب بنفس إيميل جوجل اللي على موبايلك", "button": "انضم" },
-            "optin": { "text": "افتح اللينك ودوس <bdi>Become a tester</bdi>", "button": "افتح" },
-            "install": { "text": "نزّل <bdi>Tasks Widget</bdi> من <bdi>Google Play</bdi>", "button": "نزّل" }
+            "title": "نزّل الودجت على أندرويد",
+            "intro": "3 خطوات بالترتيب، وكلهم بنفس إيميل جوجل اللي على موبايلك.",
+            "group": {
+                "title": "انضم للجروب",
+                "text": "افتح الجروب، واتأكد إنك داخل بنفس إيميل جوجل اللي على موبايلك. دوس <bdi>Join group</bdi>، وأكّد الانضمام في الشاشة اللي هتظهرلك.",
+                "button": "افتح الجروب"
+            },
+            "optin": {
+                "title": "فعّل التنزيل على حسابك",
+                "text": "افتح صفحة التفعيل بنفس الإيميل، ودوس <bdi>Become a tester</bdi>. لما الصفحة تأكدلك إنك انضميت، كمّل على الخطوة اللي بعدها.",
+                "button": "افتح صفحة التفعيل"
+            },
+            "install": {
+                "title": "نزّل التطبيق",
+                "text": "من موبايلك، افتح <bdi>Tasks Widget</bdi> على <bdi>Google Play</bdi> ودوس <bdi>Install</bdi>.",
+                "button": "افتح Google Play"
+            },
+            "help": "لو <bdi>Google Play</bdi> قالك إن التطبيق مش موجود: اتأكد إنه مفتوح بنفس الإيميل اللي انضميت بيه، واستنى كام دقيقة وجرّب تاني. التطبيق محتاج أندرويد 7 أو أحدث.",
+            "close": "اقفل"
         },
-        "androidNote": "على أندرويد (7 أو أحدث): امشي على الخطوات بالترتيب وبنفس إيميل جوجل، علشان التطبيق يظهرلك على Google Play.",
         "notionGallery": "موجود كمان في معرض تطبيقات نوشن",
         "requirements": "محتاج حساب نوشن وقاعدة مهام فيها خاصية Status وخاصية Date.",
         "platformsTitle": "على كل جهاز بطريقته",

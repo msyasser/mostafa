@@ -5,9 +5,9 @@ export const tasksWidget = {
         { id: "windows", store: "microsoft", url: "https://apps.microsoft.com/detail/9MW20B1ZX6ML", place: "microsoft_store" },
         { id: "mac", store: "apple", url: "https://apps.apple.com/us/app/tasks-widget-for-notion/id6839749862?platform=mac", place: "app_store_mac" },
         { id: "iphone", store: "apple", url: "https://apps.apple.com/us/app/tasks-widget-for-notion/id6839749862", place: "app_store_iphone" },
-        // Android is in closed testing on Google Play, so the row is three steps, in order: the store page opens only for
+        // Android is in closed testing on Google Play, so its row opens a popup with three steps, in order: the store page opens only for
         // an account that joined the group and accepted the test. When Google Play is public: replace the steps with the
-        // store address and badge, and delete /public/downloads/Tasks-Widget-Android-3.3.3.apk, which stays only so that
+        // store address, and delete /public/downloads/Tasks-Widget-Android-3.3.3.apk, which stays only so that
         // old links keep working.
         {
             id: "android",
