@@ -1,5 +1,4 @@
 import Image from "next/image";
-import { Download } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/src/i18n/navigation";
 import { tasksWidget } from "../_data/tasksWidget";
@@ -31,7 +30,8 @@ export async function generateMetadata({ params }) {
     };
 }
 
-// One row per platform with the store's official badge; a platform without a public listing says "coming soon".
+// One row per platform with the store's official badge; Android lists its Google Play steps, and a platform without a
+// listing says "coming soon".
 function Downloads({ t, lang }) {
     const badges = {
         microsoft: { src: `/badges/ms-store-${lang}-dark.svg`, width: 146, outline: "rounded-[5px] ring-1 ring-[#A6A6A6]" },
@@ -44,6 +44,31 @@ function Downloads({ t, lang }) {
                 {tasksWidget.stores.map((store) => {
                     const row = "flex min-h-[64px] flex-wrap items-center justify-between gap-x-3 gap-y-2 px-4 py-3";
                     const name = <span className="text-sm font-medium text-[#FAF7F2]">{t(`platforms.${store.id}`)}</span>;
+                    if (store.steps) {
+                        return (
+                            <li key={store.id} className="px-4 pb-2 pt-3">
+                                {name}
+                                <ol className="mt-1">
+                                    {store.steps.map((step, index) => (
+                                        <li key={step.id}>
+                                            <a
+                                                href={step.url}
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                                data-track="tasks_widget_store_click"
+                                                data-track-place={step.place}
+                                                className="-mx-4 flex items-center gap-3 px-4 py-2 transition-colors duration-150 hover:bg-[#211C17] focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#F4D9B6]"
+                                            >
+                                                <span className="grid size-6 shrink-0 place-items-center rounded-full border border-main text-xs font-semibold text-main">{index + 1}</span>
+                                                <span className="min-w-0 flex-1 text-[13px] leading-snug text-neutral-300">{t.rich(`androidSteps.${step.id}.text`, { bdi: (chunks) => <bdi>{chunks}</bdi> })}</span>
+                                                <span className="inline-flex h-10 w-[76px] shrink-0 items-center justify-center rounded-[5px] bg-black text-sm font-medium text-white ring-1 ring-[#A6A6A6]">{t(`androidSteps.${step.id}.button`)}</span>
+                                            </a>
+                                        </li>
+                                    ))}
+                                </ol>
+                            </li>
+                        );
+                    }
                     if (!store.url) {
                         return (
                             <li key={store.id} className={row}>
@@ -57,27 +82,21 @@ function Downloads({ t, lang }) {
                         <li key={store.id}>
                             <a
                                 href={store.url}
-                                {...(store.file ? { download: true } : { target: "_blank", rel: "noopener noreferrer" })}
+                                target="_blank"
+                                rel="noopener noreferrer"
                                 data-track="tasks_widget_store_click"
                                 data-track-place={store.place}
                                 className={`${row} transition-colors duration-150 hover:bg-[#211C17] focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#F4D9B6]`}
                             >
                                 {name}
-                                {store.file ? (
-                                    <span className="inline-flex h-10 w-[146px] shrink-0 items-center justify-center gap-2 rounded-[5px] bg-black text-sm font-medium text-white ring-1 ring-[#A6A6A6]">
-                                        <Download size={18} aria-hidden="true" />
-                                        <span>{t.rich("downloadApk", { bdi: (chunks) => <bdi>{chunks}</bdi> })}</span>
-                                    </span>
-                                ) : (
-                                    // eslint-disable-next-line @next/next/no-img-element -- fixed-size vector badge, nothing to optimise
-                                    <img src={badge.src} alt={t(`storeAlt.${store.store}`)} width={badge.width} height={40} className={`h-10 w-auto max-w-none shrink-0 ${badge.outline}`} />
-                                )}
+                                {/* eslint-disable-next-line @next/next/no-img-element -- fixed-size vector badge, nothing to optimise */}
+                                <img src={badge.src} alt={t(`storeAlt.${store.store}`)} width={badge.width} height={40} className={`h-10 w-auto max-w-none shrink-0 ${badge.outline}`} />
                             </a>
                         </li>
                     );
                 })}
             </ul>
-            <p className="mt-3 text-[13px] leading-relaxed text-neutral-400">{t("apkNote")}</p>
+            <p className="mt-3 text-[13px] leading-relaxed text-neutral-400">{t("androidNote")}</p>
             <a
                 href={tasksWidget.notionGalleryUrl}
                 target="_blank"

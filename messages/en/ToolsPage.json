@@ -92,8 +92,12 @@
             "apple": "Download on the App Store"
         },
         "comingSoon": "Coming soon on Google Play",
-        "downloadApk": "Download <bdi>APK</bdi>",
-        "apkNote": "On Android (7 or later): open the file after it downloads. If your phone asks, allow installs from your browser.",
+        "androidSteps": {
+            "group": { "text": "Join the group with the Google account on your phone", "button": "Join" },
+            "optin": { "text": "Open the link and tap Become a tester", "button": "Open" },
+            "install": { "text": "Install Tasks Widget from Google Play", "button": "Install" }
+        },
+        "androidNote": "On Android (7 or later): follow the steps in order with the same Google account, so the app shows up for you on Google Play.",
         "notionGallery": "Also listed in Notion's integration gallery",
         "requirements": "You need a Notion account and a tasks database with a Status property and a Date property.",
         "platformsTitle": "Made for each device",

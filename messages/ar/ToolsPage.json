@@ -92,8 +92,12 @@
             "apple": "نزّله من App Store"
         },
         "comingSoon": "قريبًا على Google Play",
-        "downloadApk": "تنزيل <bdi>APK</bdi>",
-        "apkNote": "على أندرويد (7 أو أحدث): افتح الملف بعد التحميل، ولو الموبايل سألك، اسمح بالتثبيت من المتصفح.",
+        "androidSteps": {
+            "group": { "text": "ادخل الجروب بنفس إيميل جوجل اللي على موبايلك", "button": "انضم" },
+            "optin": { "text": "افتح اللينك ودوس <bdi>Become a tester</bdi>", "button": "افتح" },
+            "install": { "text": "نزّل <bdi>Tasks Widget</bdi> من <bdi>Google Play</bdi>", "button": "نزّل" }
+        },
+        "androidNote": "على أندرويد (7 أو أحدث): امشي على الخطوات بالترتيب وبنفس إيميل جوجل، علشان التطبيق يظهرلك على Google Play.",
         "notionGallery": "موجود كمان في معرض تطبيقات نوشن",
         "requirements": "محتاج حساب نوشن وقاعدة مهام فيها خاصية Status وخاصية Date.",
         "platformsTitle": "على كل جهاز بطريقته",
