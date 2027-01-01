@@ -30,6 +30,14 @@ export default function ToolCta() {
                     {t("templates")}
                 </Link>
                 <Link
+                    href="/courses/notion-course"
+                    data-track="course_upsell_click"
+                    data-track-place="tool_page"
+                    className="rounded-full border border-main/50 px-6 py-2.5 font-semibold text-main transition-colors hover:bg-main hover:text-neutral-900"
+                >
+                    {t("course")}
+                </Link>
+                <Link
                     href="/services#calendar-section"
                     data-track="book_call_click"
                     data-track-place="tool_page"

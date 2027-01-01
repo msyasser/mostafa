@@ -29,6 +29,16 @@ export default function Navigation() {
     clearTimeout(tplTimer.current);
     tplTimer.current = setTimeout(() => setTplOpen(false), 220);
   };
+  // A mouse already opened the menu by hovering, so its click must not close it again.
+  // Touch and keyboard have no hover: there the button opens and closes the menu.
+  const pressedWith = useRef("");
+  const hoverOnly = (fn) => (e) => { if (e.pointerType === "mouse") fn(); };
+  const notePointer = (e) => { pressedWith.current = e.pointerType; };
+  const pressMenu = (setOpen) => () => {
+    const mouse = pressedWith.current === "mouse";
+    pressedWith.current = "";
+    setOpen((v) => mouse || !v);
+  };
   const [hostname, setHostname] = useState("");
   const [mounted, setMounted] = useState(false);
   const pathname = usePathname();
@@ -140,8 +150,8 @@ export default function Navigation() {
                   <div
                     key={link.id}
                     className="flex items-center gap-1.5"
-                    onMouseEnter={openTpl}
-                    onMouseLeave={closeTpl}
+                    onPointerEnter={hoverOnly(openTpl)}
+                    onPointerLeave={hoverOnly(closeTpl)}
                   >
                     <Link
                       href={link.href}
@@ -154,7 +164,8 @@ export default function Navigation() {
                       aria-label={link.name}
                       aria-haspopup="menu"
                       aria-expanded={tplOpen}
-                      onClick={() => setTplOpen((v) => !v)}
+                      onPointerDown={notePointer}
+                      onClick={() => { setResOpen(false); pressMenu(setTplOpen)(); }}
                       className="text-current hover:text-main cursor-pointer"
                     >
                       <svg className={`w-3 h-3 transition-transform duration-200 ${tplOpen ? "rotate-180" : ""}`} viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
@@ -177,14 +188,15 @@ export default function Navigation() {
 
             <div
               className="relative"
-              onMouseEnter={() => { setResOpen(true); clearTimeout(tplTimer.current); setTplOpen(false); }}
-              onMouseLeave={() => setResOpen(false)}
+              onPointerEnter={hoverOnly(() => { setResOpen(true); clearTimeout(tplTimer.current); setTplOpen(false); })}
+              onPointerLeave={hoverOnly(() => setResOpen(false))}
             >
               <button
                 type="button"
                 aria-haspopup="menu"
                 aria-expanded={resOpen}
-                onClick={() => setResOpen((v) => !v)}
+                onPointerDown={notePointer}
+                onClick={() => { setTplOpen(false); pressMenu(setResOpen)(); }}
                 className={`flex items-center gap-1.5 font-medium hover:text-main transition-colors duration-300 cursor-pointer ${
                   resourceLinks.some(isLinkActive) ? "text-main" : ""
                 }`}
@@ -297,8 +309,8 @@ export default function Navigation() {
         <div
           role="menu"
           className="hidden lg:block absolute top-full inset-x-0 border-b border-[#3a3027] bg-[#14110F] shadow-[0_30px_60px_rgba(0,0,0,0.6)] before:absolute before:-top-6 before:inset-x-0 before:h-6 before:content-['']"
-          onMouseEnter={openTpl}
-          onMouseLeave={closeTpl}
+          onPointerEnter={hoverOnly(openTpl)}
+          onPointerLeave={hoverOnly(closeTpl)}
         >
           <div className="mx-auto max-w-7xl px-6 py-7 grid grid-cols-[1fr_1.6fr_0.9fr] gap-10">
             <div>

@@ -6,6 +6,7 @@ import Link from "next/link";
 import blogsData from "@/src/app/[locale]/_data/blogsData";
 import BlurText from "@/src/app/[locale]/_components/BlurText";
 import { Suspense } from "react";
+import CourseUpsellCard from "@/src/app/[locale]/_components/CourseUpsellCard";
 import Loader from "@/src/app/[locale]/_components/Loader";
 
 export async function generateMetadata({ params }) {
@@ -83,6 +84,7 @@ function Blogs({ params }) {
   const locale = useLocale();
 
   return (
+    <>
     <BlurText>
       <div className="min-h-screen py-12 px-6 mt-6 sm:mt-12 sm:px-6 lg:px-8">
         <div className="max-w-7xl mx-auto text-center">
@@ -125,6 +127,8 @@ function Blogs({ params }) {
         </div>
       </div>
     </BlurText>
+    <CourseUpsellCard locale={locale} place="blog_list" lead="general" />
+    </>
   );
 }
 

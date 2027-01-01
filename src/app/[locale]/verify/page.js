@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { StatusHeader } from "../_components/ConfirmationCard";
 import VerifyForm from "./VerifyForm";
 
@@ -26,6 +27,16 @@ export default async function VerifyPage({ params }) {
               : "Enter the number printed on the credential or certificate, or scan its QR code, to see its details if it is genuine."}
           </StatusHeader>
           <VerifyForm locale={locale} />
+          <div className="mt-4 text-center">
+            <Link
+              href={`/${locale}/courses/notion-course`}
+              data-track="course_upsell_click"
+              data-track-place="verify"
+              className="inline-block py-2 text-sm font-semibold text-main hover:text-white transition-colors"
+            >
+              {ar ? "شوف كورس نوشن الكامل" : "See the complete Notion course"}
+            </Link>
+          </div>
         </div>
       </div>
     </div>

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import ConfirmationCard from "../../_components/ConfirmationCard";
 
 // Public page behind the QR code on every course certificate.
@@ -70,7 +71,19 @@ export default async function VerifyCertificatePage({ params }) {
         state="success"
         title={credential ? (isArabic ? "اعتمادية حقيقية" : "Verified credential") : (isArabic ? "شهادة حقيقية" : "Verified certificate")}
         action={back}
-        footer={<p className="text-neutral-500 text-xs" dir="ltr">{code}</p>}
+        footer={
+          <>
+            <p className="text-neutral-500 text-xs" dir="ltr">{code}</p>
+            <Link
+              href={`/${locale}/courses/notion-course`}
+              data-track="course_upsell_click"
+              data-track-place="verify"
+              className="inline-block py-2 text-sm font-semibold text-main hover:text-white transition-colors"
+            >
+              {isArabic ? "شوف كورس نوشن الكامل" : "See the complete Notion course"}
+            </Link>
+          </>
+        }
       >
         <div className="mt-6">
           {credential && <Row label={isArabic ? "الاعتمادية" : "Credential"} strong>{credential}</Row>}

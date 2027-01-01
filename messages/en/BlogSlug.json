@@ -588,7 +588,7 @@
       "step-3": {
         "heading": "Step 3: Add Automatic Time Calculation",
         "tocTitle": "Time Calculation",
-        "content": "Add a formula to automatically calculate the time difference between the start and end of each task:\n\nUse the function:\n\n```jsx\ndateBetween(End Time, Start Time, \"minutes\")\n```\n\nto instantly get the task duration in minutes—no manual calculation required."
+        "content": "Add a formula to automatically calculate the time difference between the start and end of each task:\n\nUse the function:\n\n```jsx\ndateBetween(prop(\"End Time\"), prop(\"Start Time\"), \"minutes\")\n```\n\nto instantly get the task duration in minutes—no manual calculation required."
       },
       "step-4": {
         "heading": "Step 4: Format Your Results Professionally",

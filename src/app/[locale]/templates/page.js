@@ -1,3 +1,4 @@
+import CourseUpsellCard from "@/src/app/[locale]/_components/CourseUpsellCard";
 import TemplatesPage from "./templatesPage";
 
 export async function generateMetadata({ params }) {
@@ -48,8 +49,14 @@ export async function generateMetadata({ params }) {
   };
 }
 
-export default function Templates({ params }) {
-  return <TemplatesPage />;
+export default async function Templates({ params }) {
+  const { locale } = await params;
+  return (
+    <>
+      <TemplatesPage />
+      <CourseUpsellCard locale={locale} place="templates_list" />
+    </>
+  );
 }
 
 

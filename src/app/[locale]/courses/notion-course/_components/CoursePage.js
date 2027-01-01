@@ -33,6 +33,9 @@ function SectionHead({ eyebrow: label, title, subtitle }) {
     );
 }
 
+// The lesson behind the hero's "watch the first lesson free" button (already public on YouTube).
+const firstLesson = freeLessons["Welcome & Course Orientation"];
+
 // Numbers shown on the page come from the real lesson list, so they stay right when lessons are added.
 const allLessons = sections.flatMap((section) => section.lessons);
 const totals = {
@@ -88,10 +91,24 @@ function Hero() {
 
                     <div id="course-hero-cta" className="flex flex-wrap gap-3">
                         <EnrollLink place="notion_course_hero">{t("ctaEnroll")}</EnrollLink>
-                        <a href="#curriculum" data-track="course_curriculum_click" data-track-place="notion_course_hero" className={ghostBtn}>
-                            {t("ctaCurriculum")}
-                        </a>
+                        <FreeLessonButton
+                            videoId={firstLesson.id}
+                            title={t("freeLessonTitle")}
+                            watchLabel={t("ctaFreeLesson")}
+                            freeLabel={t("ctaFreeLesson")}
+                            closeLabel={t("closeVideo")}
+                            place="notion_course_hero"
+                            className={`${ghostBtn} cursor-pointer gap-2.5 !py-2.5 !ps-3 !pe-6`}
+                        />
                     </div>
+                    <a
+                        href="#curriculum"
+                        data-track="course_curriculum_click"
+                        data-track-place="notion_course_hero"
+                        className="mt-4 inline-block py-1 text-[15px] font-semibold text-main underline decoration-main/40 underline-offset-[6px] transition-colors hover:text-white"
+                    >
+                        {t("ctaCurriculum")}
+                    </a>
                     <p className="mt-3 text-[13px] text-neutral-400"><PriceLine text={t("note")} newClassName="text-main" /></p>
                 </div>
 

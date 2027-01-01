@@ -1,6 +1,7 @@
 import { use } from "react";
 import { setRequestLocale } from "next-intl/server";
 import { useTranslations } from "next-intl";
+import CourseUpsellCard from "@/src/app/[locale]/_components/CourseUpsellCard";
 import ToolsGallery from "./_components/ToolsGallery";
 
 export async function generateMetadata({ params }) {
@@ -60,6 +61,7 @@ export default function ToolsPage({ params }) {
             </div>
 
             <ToolsGallery />
+            <CourseUpsellCard locale={requestLocale} place="tools_list" lead="general" />
         </div>
     );
 }

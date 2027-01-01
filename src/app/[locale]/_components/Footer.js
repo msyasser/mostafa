@@ -84,6 +84,7 @@ function Footer() {
   const isHome = section === null;
 
   const pages = [
+    { label: t("ctaCourse"), href: mainUrl("/courses/notion-course") },
     { label: t("links.about"), href: mainUrl("/about") },
     { label: t("links.contact"), href: mainUrl("/contact") },
     { label: t("privacy"), href: mainUrl("/privacy-policy") },

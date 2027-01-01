@@ -125,17 +125,13 @@ const GridLayout = ({ chapter, index }) => {
 /* ==========================================
    LAYOUT 4: THE SCHEMATIC (Blueprint feel)
    ========================================== */
-const SchematicLayout = ({ chapter, index }) => {
+const SchematicLayout = ({ chapter }) => {
     return (
         <div className="relative py-32 bg-neutral-900/20 border-y border-neutral-800/30">
             <div className="container mx-auto px-6">
                 <div className="flex flex-col md:flex-row gap-12 items-center">
                     <div className="flex-1 order-2 md:order-1">
                         <AnimatedInView>
-                            <div className="grid grid-cols-2 gap-2 font-mono text-[10px] text-main/40 uppercase mb-8">
-                                <span>Status: Verified</span> <span>Link: Secure</span>
-                                <span>Ref: SYS_{index + 200}</span> <span>Ver: 1.0.{index}</span>
-                            </div>
                             <h2 className="text-3xl md:text-6xl font-black text-white mb-6 uppercase tracking-tighter outline-text-main">{chapter.title}</h2>
                             <div className="h-px w-24 bg-main mb-8"></div>
                             <div className="text-neutral-400 text-lg leading-relaxed border-l-2 border-neutral-800 pl-6">

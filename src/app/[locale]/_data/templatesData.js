@@ -497,7 +497,7 @@ const templates = [
   {
     id: 33,
     name: "My Contacts",
-    name_ar: "جهات إتصالي",
+    name_ar: "جهات اتصالي",
     slug: "my-contacts",
     category: "productivity",
     tags: ["contacts", "network", "people", "phonebook", "connections"],

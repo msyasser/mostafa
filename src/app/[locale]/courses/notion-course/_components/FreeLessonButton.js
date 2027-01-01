@@ -6,13 +6,15 @@ import { createPortal } from "react-dom";
 
 // Play button next to a free lesson in the curriculum. Opens the YouTube video in a popup.
 // Hidden until the video's publish time, so nobody sees a private/scheduled video.
-export default function FreeLessonButton({ videoId, publishAt, title, watchLabel, freeLabel, closeLabel }) {
-    const [ready, setReady] = useState(false);
+// Without publishAt (the hero button, for a video that is already public) it shows right away.
+export default function FreeLessonButton({ videoId, publishAt, title, watchLabel, freeLabel, closeLabel, place, className }) {
+    const [ready, setReady] = useState(!publishAt);
     const [open, setOpen] = useState(false);
     const closeRef = useRef(null);
     const openerRef = useRef(null);
 
     useEffect(() => {
+        if (!publishAt) return;
         // ?free_preview=1 shows every button before its date (for checking the page only).
         const preview = new URLSearchParams(window.location.search).get("free_preview") === "1";
         setReady(preview || Date.now() >= Date.parse(publishAt));
@@ -42,8 +44,11 @@ export default function FreeLessonButton({ videoId, publishAt, title, watchLabel
                 onClick={() => setOpen(true)}
                 aria-label={`${watchLabel}: ${title}`}
                 data-track="course_free_lesson_play"
-                data-track-place={videoId}
-                className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-main/15 py-1 pe-3 ps-1 text-xs font-semibold text-main transition-colors hover:bg-main hover:text-neutral-900"
+                data-track-place={place || videoId}
+                className={
+                    className ||
+                    "inline-flex shrink-0 items-center gap-1.5 rounded-full bg-main/15 py-1 pe-3 ps-1 text-xs font-semibold text-main transition-colors hover:bg-main hover:text-neutral-900"
+                }
             >
                 <span className="grid size-6 place-items-center rounded-full bg-main text-neutral-900">
                     <Play className="size-3 fill-current rtl:-scale-x-100" aria-hidden="true" />

@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 
 // Course card shown at the end of every template page (free and premium), in Arabic and English.
+// lead="general" swaps the two headline lines for pages that are not about a template (tools, blog).
 const FIRST_LESSON_URL = "https://www.youtube.com/watch?v=y3sMAnlCXE0";
 
 const copy = {
@@ -10,6 +11,8 @@ const copy = {
         eyebrow: "كورس نوشن الكامل بالعربي",
         line1: "القالب بيوفّر وقتك.",
         line2: "والكورس بيخلّيك تبني اللي إنت محتاجه.",
+        general1: "خلّي نوشن يشتغل بطريقتك.",
+        general2: "واتعلّم تبني نظامك من الصفر.",
         body: "لو عايز تفهم نوشن بجد وتبني أنظمتك بنفسك بدل ما تدوّر على قالب لكل حاجة، ابدأ بالكورس.",
         points: [
             "من أول إنشاء الحساب لحد قواعد البيانات والأتمتة",
@@ -25,6 +28,8 @@ const copy = {
         eyebrow: "The complete Notion course · taught in Arabic",
         line1: "The template saves you time.",
         line2: "The course teaches you to build what you need.",
+        general1: "Make Notion work your way.",
+        general2: "Learn to build your own system from zero.",
         body: "Want to really understand Notion and build your own systems instead of looking for a template for everything? Start with the course.",
         points: [
             "From creating your account to databases and automations",
@@ -37,7 +42,7 @@ const copy = {
     },
 };
 
-export default function CourseUpsellCard({ locale, place }) {
+export default function CourseUpsellCard({ locale, place, lead = "template" }) {
     const lang = locale === "ar" ? "ar" : "en";
     const c = copy[lang];
     const courseHref = `/${lang}/courses/notion-course`;
@@ -56,9 +61,9 @@ export default function CourseUpsellCard({ locale, place }) {
                         {c.eyebrow}
                     </span>
                     <h2 className="text-2xl md:text-4xl font-bold leading-snug text-white">
-                        {c.line1}
+                        {lead === "general" ? c.general1 : c.line1}
                         <br />
-                        <span className="text-[#D7B180]">{c.line2}</span>
+                        <span className="text-[#D7B180]">{lead === "general" ? c.general2 : c.line2}</span>
                     </h2>
                     <p className="text-base md:text-lg leading-loose text-[#cfc6bb] mt-4">{c.body}</p>
                     <ul className="mt-4 grid gap-2 text-[#e9dfd1] text-base md:text-lg">

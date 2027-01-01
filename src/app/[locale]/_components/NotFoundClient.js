@@ -3,10 +3,11 @@
 import AnimatedText from "@/src/app/[locale]/_components/AnimatedText";
 import AnimatedWrapper from "@/src/app/[locale]/_components/AnimatedWrapper";
 import Link from "next/link";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 
 export default function NotFoundClient() {
   const t = useTranslations("NotFound");
+  const locale = useLocale();
 
   return (
     <div className="flex items-start justify-center min-h-screen bg-black text-white py-16">
@@ -29,6 +30,14 @@ export default function NotFoundClient() {
             className="mt-6 inline-block px-6 py-3 bg-main text-black font-semibold rounded-lg hover:bg-transparent hover:text-white border border-main transition-all duration-300"
           >
             {t("button")}
+          </Link>
+          <Link
+            href={`/${locale}/courses/notion-course`}
+            data-track="course_upsell_click"
+            data-track-place="not_found"
+            className="mt-3 sm:mt-6 sm:ms-3 inline-block px-6 py-3 text-main font-semibold rounded-lg hover:bg-main hover:text-black border border-main transition-all duration-300"
+          >
+            {t("course")}
           </Link>
         </AnimatedWrapper>
 

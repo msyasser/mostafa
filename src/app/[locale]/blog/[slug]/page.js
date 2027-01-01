@@ -1,4 +1,5 @@
 import BlogDetailsClient from "./BlogDetailsClient";
+import CourseUpsellCard from "@/src/app/[locale]/_components/CourseUpsellCard";
 import blogsData from "@/src/app/[locale]/_data/blogsData";
 import { notFound } from "next/navigation";
 import { createTranslator, NextIntlClientProvider } from "next-intl";
@@ -111,6 +112,7 @@ export default async function BlogDetails({ params }) {
       <NextIntlClientProvider locale={locale} messages={messages}>
         <BlogDetailsClient blog={blog} />
       </NextIntlClientProvider>
+      <CourseUpsellCard locale={locale} place="blog_post" lead="general" />
     </>
   );
 }
