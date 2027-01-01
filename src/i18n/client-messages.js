@@ -52,7 +52,7 @@ export function siteMessages(messages) {
       card: course.card,
       hero: pick(course.hero, ["note"]),
       app: course.app,
-      enroll: pick(course.enroll, ["form", "soon", "priceValue", "priceUnit", "oldPrice", "newPrice"]),
+      enroll: pick(course.enroll, ["form", "soon", "priceValue", "priceUnit", "oldPrice", "newPrice", "localApprox", "localAbout", "charged"]),
     },
   };
 }

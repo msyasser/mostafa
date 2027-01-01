@@ -7,7 +7,7 @@ import { CREDLY_BADGE_URL } from "@/src/app/[locale]/_data/credentials";
 import { course } from "../_data/course";
 import { sections } from "../_data/curriculum";
 import EnrollForm from "./EnrollForm";
-import { BigPrice, PriceLine } from "./CoursePrice";
+import { BigPrice, ChargedInEgp, PriceLine } from "./CoursePrice";
 import AppShowcase from "./AppShowcase";
 import StickyEnrollBar from "./StickyEnrollBar";
 import FreeLessonButton from "./FreeLessonButton";
@@ -71,7 +71,7 @@ function EnrollLink({ place, children, className = primaryBtn }) {
     );
 }
 
-function Hero() {
+function Hero({ rates }) {
     const t = useTranslations("NotionCoursePage.hero");
     const badge = useTranslations("ServicesPage.v2.hero");
     const steps = t.raw("projectSteps");
@@ -109,7 +109,8 @@ function Hero() {
                     >
                         {t("ctaCurriculum")}
                     </a>
-                    <p className="mt-3 text-[13px] text-neutral-400"><PriceLine text={t("note")} newClassName="text-main" /></p>
+                    <p className="mt-3 text-[13px] text-neutral-400"><PriceLine text={t("note")} rates={rates} newClassName="text-main" /></p>
+                    <ChargedInEgp rates={rates} className="mt-1 text-[13px] text-neutral-400" />
                 </div>
 
                 <div className="grid grid-cols-6 gap-3.5">
@@ -449,7 +450,7 @@ function Preview() {
     );
 }
 
-function Enroll() {
+function Enroll({ rates }) {
     const t = useTranslations("NotionCoursePage.enroll");
     return (
         <section id="enroll" className="scroll-mt-24 px-6 py-12 md:py-[70px]">
@@ -457,7 +458,8 @@ function Enroll() {
                 <SectionHead eyebrow={t("eyebrow")} title={t("title")} />
                 <div className="grid gap-4 rounded-[26px] border border-main bg-[radial-gradient(600px_300px_at_90%_0,rgba(215,177,128,0.18),transparent_70%)] bg-main/[0.04] p-6 md:grid-cols-[1.15fr_1fr] md:gap-10 md:p-10">
                     <div>
-                        <BigPrice />
+                        <BigPrice rates={rates} />
+                        <ChargedInEgp rates={rates} className="mt-3 text-base font-semibold text-white" />
                         <p className="mt-1.5 text-sm text-neutral-400">{t("priceNote")}</p>
 
                         <h3 className="mb-3 mt-7 text-xl font-semibold text-white">{t("includesTitle")}</h3>
@@ -549,11 +551,11 @@ function Final() {
     );
 }
 
-export default function CoursePage() {
+export default function CoursePage({ rates }) {
     const t = useTranslations("NotionCoursePage.sticky");
     return (
         <div className="min-h-screen overflow-x-clip bg-neutral-950 text-white selection:bg-main selection:text-neutral-900">
-            <Hero />
+            <Hero rates={rates} />
             <Why />
             <Audience />
             <Journey />
@@ -562,10 +564,10 @@ export default function CoursePage() {
             <Credential />
             <Instructor />
             {course.showFreePreview && <Preview />}
-            <Enroll />
+            <Enroll rates={rates} />
             <Faq />
             <Final />
-            <StickyEnrollBar label={t("cta")} sub={t("sub")} />
+            <StickyEnrollBar label={t("cta")} sub={t("sub")} rates={rates} />
         </div>
     );
 }

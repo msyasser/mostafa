@@ -224,6 +224,9 @@
         "oldPrice": "Original price:",
         "newPrice": "Price after discount:",
         "priceNote": "one-time payment · lifetime access",
+        "localApprox": "About {amount}",
+        "localAbout": "About",
+        "charged": "Charged in Egyptian pounds: {amount}",
         "includesTitle": "What you get",
         "includes": [
             "Lifetime access to all course content",

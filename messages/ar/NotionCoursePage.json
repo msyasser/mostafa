@@ -224,6 +224,9 @@
         "oldPrice": "السعر الأصلي:",
         "newPrice": "السعر بعد الخصم:",
         "priceNote": "دفعة واحدة · وصول مدى الحياة",
+        "localApprox": "حوالي {amount}",
+        "localAbout": "حوالي",
+        "charged": "الدفع بالجنيه المصري: {amount}",
         "includesTitle": "الاشتراك فيه إيه",
         "includes": [
             "وصول مدى الحياة لكل محتوى الكورس",
